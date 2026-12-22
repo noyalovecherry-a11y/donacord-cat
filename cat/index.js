@@ -9,6 +9,11 @@
     water: ["Water", "\u{1F4A7}"], catfood: ["Cat food", "\u{1F963}"],
   };
   const store = vendetta.plugin.storage;
+  const TOYS = { yarn: "Yarn ball", box: "Cardboard box", laser: "Laser dot", mouse: "Toy mouse",
+    butterfly: "Butterfly", zoomies: "Zoomies", stop: "Put toys away" };
+  const HATS = ["none", "crown", "bow", "santa", "wizard", "tophat"];
+  // Where the top of the head is in each picture, in the 34x30 grid of the art
+  const HEAD = { sleep: [24.5, 18], eat1: [22.5, 11], eat2: [22.5, 13], chomp: [19.5, 4] };
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const scaleOf = () => SIZES[store.size] || SIZES.medium;
   const colorOf = () => (ART[store.color] ? store.color : "black");
@@ -78,7 +83,18 @@
     catfood0: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAACwCAYAAAB+UOAuAAACcklEQVR42u3dMUpDQRSG0V/R2h3YpLERIY2L0EI7wUW4AGsX4CIEOy10D6kEsREhjTuwttANaF4xGeblzTmtxMjEjwlcbpIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOu25QjaOtw/+Cl5/Nvnu9ewoW1HAAICAYGAQECAgEBAEHOgmOP86fpkr+j5b56/Yk7kBgIBgYAAAYGAQEAgICDmQFn3nKd0jnM0n638+evLMuZEbiAQECAgEBAICAQEAgLS4RyodB8nhfs6tec4tZkTuYFAQCAgEBAgIBAQCAhiDpRp7uMMzUFKf39trfeJ0vn3F7mBQEAgIBAQCAgQEAgIYg6UWnOe1nOQsc+JMvJ9o2z4HMkNBAICAYGAQECAgEBAkI7nQLX3eTLyOcemf65c679v7J9b5wYCAYGAQEAgIEBAICDIhOdAY9/nycjnHJn4HGfqn1vnBgIBgYBAQCAgQEAgIMgGz4GG5jyzs6eVj7/4vuz6gO9375xPw/Mdsnw8TcmcyA0E3sKBgEBAICBAQCAgGLGd2k/wcbzo+oDnQ+eThf/Ciuf7UnnfyQ0EAgIBgYBAQICAQECQjj8XbmhfCGoq3fdxA4G3cCAgEBAgIBAQCAhiH4h/PNzOmj7/+dXSi+AGAgGBgAABgYBAQCAgiH2gGqa+L9R6zpPO50S1933cQCAgEBAICBAQCAgEBLEP1K2hOYp9IDcQICAQEAgIBAQICAQEmeg+UHy/ENncfR83EAgIBAQCAgQEAgIBgYBAQICAQEAgIBAQICAQEMQ+UNa5L8S0td73cQOBgEBAICBAQCAgEBAAAAAAAADAyPwCnheT/zRVuz8AAAAASUVORK5CYII=",
     catfood1: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAACwCAYAAAB+UOAuAAACJklEQVR42u3dMUoDQRSA4RfR2hvYbGMjQhoPoYV2gofwANYewEMIdlroHVIFgo0IabyBtYWewB1wHGZ25/taCVkm/kzg8TQCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2rdo/QGPDg6/a77/68fbouXna13q/KZux0cMAgIBgYBAQICAQEAQ5kDxxznKzen+6OuPl8Pozzfrbdbz3b58Rs7z9S51fjHxOZIbCAQEAgIBgYAAAYGAIDqeA+XOeWLic47ac6xctZ8vdb6150RuIBAQCAgEBAICBAQCgpjxHKj1fZ5ofM4RM5/j1N7XisL7Rm4gEBAICAQEAgIEBAKCmPAcKDXnGc6fR19/+XXV9QE/7N07n4rnm7J9OoucOZEbCHyFAwGBgEBAgIBAQNCw3dJv8H6y6vqAl6nziZXfwoLnuy687+QGAgGBgEBAICBAQCAgiI7/LlxqXwhKyt33cQOBr3AgIBAQICAQEAgIwj4Qv3i8G6q+/8X11ofgBgIBgYAAAYGAQEAgIAj7QCXMfV+o9pwnOp8Tld73cQOBgEBAICBAQCAgEBCEfaBupeYo9oHcQICAQEAgIBAQICAQEMRM94HC/xciprvv4wYCAYGAQECAgEBAICAQEAgIEBAICAQEAgIEBAKCsA8U/7kvxLzV3vdxA4GAQEAgIEBAICAQEAAAAAAAAEBjfgDVsG/Dw5mqjwAAAABJRU5ErkJggg==",
     catfood2: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAACwCAYAAAB+UOAuAAABtElEQVR42u3dsW3CUBSG0R8U1khDQ5OGhiUoQoeUIZglQ0RKFwqGoKKhQUhuskYKsgEuHk/G9jl9EumST8/S0zUJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMB9k9Jf8Pa6uBkjfXX+vRQ1MDVCEBAICAQEAgIEBAKC5/WSwnue+fvh7s9v/z5GPeDv2Zf5dDjfVvv1reSeyAkEHuFAQCAgEBAgIBAQpMf3QKWuq+OoB7xsm0+O/gsrzvd0apxA4BEOBAQICAQEAgIBQbwXLlXeC9e2LwQ1Nft1vBcOPMKBgAABgYBAQCAgiH0gKvj5nHf69ze7xofgBAIBgYAAAYGAQEAgIIh9oBqGvi/U9T1PRn5PVHvfxwkEAgIBgYAAAYGAQEAQ+0Cj1XaPYh/ICQQICAQEAgIBAQICAUEGug8U3y9E+rvv4wQCAYGAQECAgEBAICAQEAgIEBAICAQEAgIEBAKC2AfKI/eFGLau932cQCAgEBAICBAQCAgEBAAAAAAAAPBk/gH9NDu7hZKY4gAAAABJRU5ErkJggg==",
-    heart: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABQCAYAAACdxrJZAAABVUlEQVR4Xu3bsREBUQBFUYwS9CIRq0RMBwIdEKtEvIle9EAH+4I3dz7mntyfdecHb8xaLkrHzfbdHHF7PZfN55PRz7dKD6iOgWEGhhkYZmCYgWEGhq3T+WlHXnf7dMS8aTG7o9NO/vbn8wbDDAwzMMzAMAPDDAwzMGxd78jLoXrE67nbyfUOD+L5Ycd7g2EGhhkYZmCYgWEGhhkYFn8Prp3v1RFxh345bzDMwDADwwwMMzDMwDADw/odXO7cf+cNhhkYZmCYgWEGhhkYZmBY/I9a/d7EjztNj9lvkN5f9gbDDAwzMMzAMAPDDAwzMCzu4OTXd3K7cxNvMMzAMAPDDAwzMMzAMAPD6h2cjN7J9M5NvMEwA8MMDDMwzMAwA8MMDMN3cNLu5NE7N/EGwwwMMzDMwDADwwwMMzBs+A5O0k5O7+eO5g2GGRhmYJiBYQaGGRhmYNgHJ6ZEAiO44c8AAAAASUVORK5CYII="
+    heart: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABQCAYAAACdxrJZAAABVUlEQVR4Xu3bsREBUQBFUYwS9CIRq0RMBwIdEKtEvIle9EAH+4I3dz7mntyfdecHb8xaLkrHzfbdHHF7PZfN55PRz7dKD6iOgWEGhhkYZmCYgWEGhq3T+WlHXnf7dMS8aTG7o9NO/vbn8wbDDAwzMMzAMAPDDAwzMGxd78jLoXrE67nbyfUOD+L5Ycd7g2EGhhkYZmCYgWEGhhkYFn8Prp3v1RFxh345bzDMwDADwwwMMzDMwDADw/odXO7cf+cNhhkYZmCYgWEGhhkYZmBY/I9a/d7EjztNj9lvkN5f9gbDDAwzMMzAMAPDDAwzMCzu4OTXd3K7cxNvMMzAMAPDDAwzMMzAMAPD6h2cjN7J9M5NvMEwA8MMDDMwzMAwA8MMDMN3cNLu5NE7N/EGwwwMMzDMwDADwwwMMzBs+A5O0k5O7+eO5g2GGRhmYJiBYQaGGRhmYNgHJ6ZEAiO44c8AAAAASUVORK5CYII=",
+    toy_yarn: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAYAAADnRuK4AAACH0lEQVR42u3dsU0zMQCG4e9QdqCjpqFhh6POTAzBHFeHHSigoaZjirABLhwntu952l/6BeiVT/rkS5YM7unh8dzzz/f1871kYncBASEgBISAQEAIiEEcMviO8/587PoPvGY7z7wjOYEQEAJCQAgIBISAGMZy652n9x3n1taPLT3vRE4gBISAEBACAgEhILKbHWj2nef++PLvv/9up+x5J3ICISAEhIAQEAgIAZFpdqDRd57SjlNy650nne9ETiA8whAQAkJAICAERHw+UNzXcQKBgBAQAkJAICAEREeW3u/7tN55au8LpfF9ota/f+19IScQHmEICAEhIBAQAiLuA+U6O0fv73213pmcQAgIAYGAEBACQkCQSd4LG/29r97vKzmBEBACQkAgIASEgIgdKHPc98ngO5cTCI8wEBACQkAICAREdnIfaO+f89z77+8EQkAICAEhIBAQAmIYh9LnAK/Zhv7e+Oz8e+l9bzweYQgIBISAEBACglzpPlDv91l633GcQAgIBISAEBACAgFxIUvtf1D63vnP17d47yrD3vdxAuERhoAQEAgIASEgYgfKZXaivb9Xlsqdp/T3814YHmEICASEgBAQAoJcaQdK5U5U0vuOVNphSko7Te3OVrsTOYHwCENACAgBgYAQELEDZYwdqbXW72W1vo9V2omcQHiEISAEhIBAQAiI2IHIDDua+0B4hCEgBAQCQkAIiGn8AYX6kNpinwFJAAAAAElFTkSuQmCC",
+    toy_mouse: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAABwCAYAAABIFn9yAAAB4ElEQVR42u3dLU4DURSG4a+knh2gMcyW6mtRNSNqUDUIPFsCg0Zj0AjYQUcMN/dnnseSlKTw5k7O6Ux3YWgPd/e/JV///fNj1/P7c+NfhC0TAAIAAYAAQAAgANiCnbcgQ8/5384vRX//NB/T857ACYBLIBAACAAEAAIAAUDsAWLO3q7Sc/4MvidwAuASCAQAAgABgABAADC4fVbOwVv/vPfaOf7j+cl/iRMABAACAAGAAEAAIADo1X7tc2Wm+Vh0T2COjxMABAACAAGAAEAAIABIsfsBUvnz+ub4fVv6+13mU9X7TZwAuAQCAYAAQAAgABAAZOPfD/AP9wvEnL+eQ26Lvv5rvou+/mU+peSewAmASyAQAAgABAACAAFA3A9Ax2rP6Vvf8zgBcAkEAgABgABAACAAyMbvB0jh+wVSeY5N2w5fP1d/Pj3PWXO/gBMAl0AgABAACAAEAAKA2AOk5vP/l55rY08wNs8FApdAIAAQAAgABAACgDS9B4jvCSb15vxOABAACAAEAAIAAYAAiD1A05b2BEvsEVJ1jr+k9JzfCQACAAGAAEAAIAAQALEHGJo9Qoae4zsBQAAgABAACAAEAAKAbHoPkMp7hNb1Psd3AoAAQAAgABAACAAEAFf9AUz1a8f3dDZAAAAAAElFTkSuQmCC",
+    toy_fly0: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACACAYAAADkkOAjAAABwElEQVR42u3dsVHDQBBA0RWjOojtgEpIXIITeqAEeiBxCSSuhMCOacSUcMGy6O70Xg7yef7czezI0hLFXp4Pj9jQ98992fL6s6//KUBACAgBISAQEAJiEGsUzzleL7dtV3g+PirnJHtfvx0IRxgCQkAICASEgBjGMvycI+l6Pqb+fvb1t+ZEdiAcYQgIASEgEBACYhjL7HOeKJ6TzP79tNZvB8IRhoAQEAICASEgBISAQEAICAEhIBAQAkJACAgEhIAQEAJCQCAgBISAEBAICAEhIAQEAqLE2nxfVON9U3t/TnRM/vwfz4nGEYaAEBAICAEhIGI37wuL4veJne65638dous5T+/r9954HGEICAGBgBAQAmI31uoLZOcc2f9/3fgLnn39diAEhIAQEAICASEgYpr7gVr3+3y+j/27sLeP3P1Cs6/f78JwhCEgBAQCQkAICAGBgBAQAkJACAgEhIAIzweKfu6Xyd7vk9X7+j0fCEcYAkJAICAEhIAIc6A/Uj0nys45Wp8vOp8TVc957EA4whAQAgIBISAERJgDxf/MiVqq5xytz5e9fu/rtwMhIASEgEBACAgBAQAAAABD+QXnSHXhBgJqSwAAAABJRU5ErkJggg==",
+    toy_fly1: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAACACAYAAADkkOAjAAABm0lEQVR42u3dsY3CQBBA0TGiDmIcUAkJJZDQAyW4BxJKIHElBBDTCHTABIDsWd5LkU6L7mtXGpl1F8VtVutn5fVfH/eu8voXAQJCQAgIAYGAEBBFLKP4nGd7vtX+D+z7Z+U5kR0IASEgBISAQEAIiDI6c555G/d9zHlOZAdCQAgIASEgEBACIsyBoo05TzaHmXr9U8+J7EAICAEhIAQEAkJACAgBgYAQEAJCQCAgBISAEBAICAEhIASEgEBACAgBISAQEAJCQAgIBESUfF9Yej9N8r4s90S7JxpHGAgIASEgBAQCIpp4b/yv50S7+2frG5PPs79/Wdee89iBEBACQkAgIASEgAhzoJn4dM4z9fpGOxCOMBAQAkJACAgERPzHHCh7r/zp2PbvwrLvdxjePw/ld2E4whAQCAgBISAEBAJCQAgIAYGAEBACQkAQhe4Hyp6Hqf680GFwPxCOMBAQAkJACAgERLgfKOrPiarPeexACAgBISAQEAJCQDSja/0LZvcPxdTvQ7MD4QgDASEgBISAQEAAAAAAwPe8ADbeWbp3gRFEAAAAAElFTkSuQmCC",
+    toy_laser: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAABMklEQVR4Xu3bwWnDUBBAQSvk5CZ8dU1JfUlLdiW+xh1kD8PiQN7cZVmPFSwfdJyW/VyvH8u3+NVxv39v3v9t88f/gwKiAqICogKiAqICogOvf/mep3RPbAJRAVEBUQFRAVEBUQHRuAeun+c9Hl/0DOfzJ10/mPbEJhAVEBUQFRAVEBUQFRAd63ve7WZ73uVij7i8JzaBqICogKiAqICogKiA6B2vP/F53rbpvBH3xCYQFRAVEBUQFRAVEBUQ+R440fO8P64JRAVEBUQFRAVEBUQFRL4HTudp03nctun/oSYQFRAVEBUQFRAVEBUQ9Z3IoO9ElvUKowKiAqICogKiAqJxD5ysf2eybNrzJk0gKiAqICogKiAqICog4j1w8uo9Ufe8SROICogKiAqICogKiAqIniuFLIfG5IPbAAAAAElFTkSuQmCC",
+    toy_box: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAACwCAYAAADgz7CnAAACfklEQVR42u3dsW3CQACG0d+RZwidJToaJoE2WzBABskoyQCR0lHS0CG5I0s4G9gilmX7eK9FCvY5fDp0p6PKgH2z6/pev7TXKsAsxn4+XwwhPC8BAAEABAAQAEAAAAEASlUPrSN+fhx6/8DxlG7JN2ifAplwnX1uYz+fZgDgKwAgAIAAAAIACAAgAEBxqrHroEPrkHM7nr5in0Kss2eadfal/387DwAQAEAAAAEABAAEABAA4OnUpd/g8tdxU/TvLqx9H4kZACAAgAAAAgAIACAAgAAAKew8gFjnjfMMUuw+jLU//7H7RMwAwFcAQAAAAQAEABAAQACAOA/gQT/fZ6M8wvvb66qv3/M3AwAEABAAQAAAAQAEABAAIEXtA9g2G6M8oVt7n/X9Pd+p/ZoBAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIAAgAIACAAgAAAAgAIACAAgAAAAgDE7wJkxefmz32u/dKvDzMAQAAAAQAEABAAQAAAAQBiH0DK2ScAZgCAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACAAgAIACAAAACACSpS7/BbbPpff3W3hd9fWAGAAgAIACAAAACAAgAIABA7AOIdXgwAwAEABAAQAAAAQABMAQgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAgAIAAAAIACAAIACAAgAAAAgAIAFC0auo32De7zjDD/1zaa2UGAAgAIACAAAACAAgAIADAA/4A731QabIwo1MAAAAASUVORK5CYII=",
+    hat_crown: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAABwCAYAAADxAvk6AAABbElEQVR42u3dMbIBQRSG0Z8SSexAIpGwFzuwNDuwFxKJxA4kk7KDmaBNmZ4+J1VePXx1p+pWGwkAAAAALVh4C/odtvtP3+P316Pp93ApEQSEgBAQAgIBISBiD5RZ7Hlu13Xv84+nLi3viUwgBISAEBACAgEhIKqxivMycZ7JBMIlDAEhIBAQAkJAxHmg6s/LlP7/pcZ+/f/+fEwgXMIQEAJCQCAgBESaOQ80ZHgP4TxRJrzHMoEQEAJCQCAgBISAiD1QprEnKv37tb8+EwiXMAQEAkJACAgBQSrZA6V4j9LN+gP69x7LBEJACAgBgYAQEAIifi8sdXxvqXVj35/IBMIlDAEhIAQEAkJAxHmgSjzPm6Ln7y5vEwgEhIAQEAICASEgBISAQEAICAEhIBAQAiLOA01D6+d5TCAEhIAQEAgIASEgBAQCQkAICAGBgBAQAiLuE53f3UeacZXeB9oEwiUMASEgEBACQkDMxhctk03ATh6RvQAAAABJRU5ErkJggg==",
+    hat_bow: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAABwCAYAAADxAvk6AAABP0lEQVR42u3dIQ7CMBSA4TeCR2OmMXCXWTTHmp5F7SJgMBgMmhOMG6xiabrC91lCSsqfNnkJLAIAAAAAAAAAAAAAAAAAAAAAAAAAAACAEprcCxzbwzT3+v31aHwN9e7/xhYjIASEgBAQCAgBUYttZJ4zXHf72fd3bZgTVbz/TiBcYQgIASEgEBACIv5mDrTU0jlFSmqOkZqjLJV7/dT+OYFwhSEgEBACQkAICGIlc6DIPOdIzZFu50vWz38a+mnNcxwnEAJCQAgIBISAEBBhDvQjcs95lq7/HEcnEK4wEBACQkAICASEgBAQAgIBISAEhIBAQAgIASEgBAQCQkAICAFB1PS7sO7zzrvA0Efh/weKmv9fyQmEgBAQAgIBISAExM9oSj/XvPRz4Us/L6z2/XcC4QpDQAgIAYGAEBDV+AKFCkADjyzengAAAABJRU5ErkJggg==",
+    hat_santa: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAABwCAYAAADxAvk6AAABaUlEQVR42u3cMRLBUBSG0Z/RqzUUGgr2YqV2YBFR0NKorYAVyCsyEvHOaY1C5pv3Zu5cSQAAAACowaT2B7Bbbl5tn5/v14lMPpt6BAgIASEgBAQCQkCMxSyVz3mO80Xr9w/LvH759w09p3ICISAEhIAQEAgIARH7QBnHnGfsDs9HhpwTOYEQEAJCQAgIBISAEBACAgEhIASEgEBACIjYB4p9n/zJvpATCFcYAkJACAgEhICI9wPRi3Vzav28KXx/v9p2ek+2EwhXGAJCQAgIBISAiH2g2PdJD3Oeb9uvtk4gXGEICAGBgBAQAiL2gWLO4wTyCBAQAkJACAgEhIBILftApTlPiTlQBt0XKu37+F8YrjAEhIBAQAgIAZFq5kClOU9zu3iKP6zrnMcJhCsMASEgEBACQkAICASEgBAQAkJAICAEhIAQEAgIASEgBAQCQkDE+4HoVdf/fTmBcIUhIAQEAkJACIi/8QY18zhYtQ0cAQAAAABJRU5ErkJggg==",
+    hat_wizard: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAABwCAYAAADxAvk6AAABaElEQVR42u3doQ3CUBSG0b+EOdCYGoZAIRgBjUYj0Gg0IyBQDIGpQbMIbNAnKmgf51gSEsiX2+TmBpowSLtYfvpe796vpubPP5MAAkJACAgBgYAQEFMx9xVk0J5n1V4K77Cvek9kAiEgBISAEBAICAERe6D8y57HBAIBISAEhIBAQAiI2ANR/b2QCYSAEBACQkAgIARE7IHi3scEAgEhIASEgEBACIgRaex5xu3Z7TPmeyETCAEhIASEgEBACIi4B6rE9XTofX13PJtAICAEhIAQEAgIARH3QHHvk7rvhUwgBISAEBACAgEhIOIeKPY8Sf33RCYQAkJACAgBgYAQEKnmHqi0p8nP/2+LDLgXKindE5lAeIQhIASEgEBACIjJaEp7nu367lv6Y7fHxgTCIwwBISAQEAJCQAgIBISAEBACQkAgIASEgBAQCAgBISAEBAJCQMTvAzEdfh8IjzAEhIBAQAgIAVGNL+dnOtj1JBrfAAAAAElFTkSuQmCC",
+    hat_tophat: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAABwCAYAAADxAvk6AAABOElEQVR42u3bIQ6DQBBA0aHpGnQ1GsNhetyeA4PGoGswK6iq7Fa0BFreOwDZZH52k0mIAAAAAOAIqr0fsGvaxZhe68dh0xmejAABISAEhIBAQAiIsAeKr+x55pRMqaDOObbcE7mBEBACQkAICASEgBAQAgIBISAEhIBAQAgIASEgEBACQkAICAGBgBAQAkJAICAEhIAQEAgIASEgBAQCQkAICAEhIBAQAkJACAgEhIAQEAKCovPeD3irL6ZUcL1PbiA8YQgIBISAEBACAgEhIASEgEBACAgBISB4qj79QNe0y5oHnFMypYI651W/349D5QbCE4aAEBAICAEhIOIQe6B3ex57mjj0nskNhCcMASEgBAQCQkAICAGBgBAQAkJAICAERPgvjJ/hvzA8YQgIAYGAEBAC4m88AMpQHkCioi0wAAAAAElFTkSuQmCC"
   };
   // What the cat says
   const LINES = {
@@ -100,7 +116,7 @@
   let startedOneko = false;
   let attached = false;
   // Things waiting for the cat: food from /food, a new message, a finger tap
-  const inbox = { food: null, message: 0, touch: null };
+  const inbox = { food: null, message: 0, touch: null, play: null };
   let fingerState = "not available";
   let restoreFinger = null;
 
@@ -138,7 +154,7 @@
     const [, redraw] = React.useState(0);
     const cat = React.useRef({
       x: 20, y: 0, vy: 0, dir: 1, mode: "walk", timer: 0, tick: 0, climb: -1,
-      startX: 0, startY: 0, squash: 0, crumbs: 0, touchedAt: 0, food: null, hearts: 0, say: "", sayTicks: 0, sayLength: 0, target: null, lastMessage: 0,
+      toy: null, box: null, boxWait: 0, startX: 0, startY: 0, squash: 0, crumbs: 0, touchedAt: 0, food: null, hearts: 0, say: "", sayTicks: 0, sayLength: 0, target: null, lastMessage: 0,
     }).current;
     const size = React.useRef(null);
     size.current = area;
@@ -170,12 +186,50 @@
           inbox.food = null;
           // Drop it a bit away from the cat, on whichever side has room
           const side = cat.x + w * 3 < a.width ? 1 : -1;
+          cat.toy = null;
           cat.food = { kind, x: clamp(cat.x + side * w * 2.2, 0, maxX), y: 40, vy: 0, bounces: 0, spin: 0, bites: 0 };
           cat.target = null;
           if (cat.mode === "climb") { cat.mode = "fall"; cat.vy = 0; }
           else cat.mode = "walk";
           if (kind === "shark") { cat.mode = "scared"; cat.timer = 30; say(pick("scared"), 30); }
         }
+        if (listens && inbox.play && cat.mode !== "held") {
+          const kind = inbox.play;
+          inbox.play = null;
+          cat.toy = null;
+          cat.target = null;
+          if (cat.mode === "boxed" || cat.mode === "tobox" || cat.mode === "sleep" || cat.mode === "climb") cat.mode = "fall";
+          if (kind === "stop") cat.box = null;
+          else if (kind === "box") {
+            cat.box = { x: clamp(a.width * 0.6, 0, a.width - 100 * scaleOf()), y: floor + ht - 66 * scaleOf() };
+            cat.boxWait = 60;
+            say("a box!!", 25);
+          } else {
+            cat.toy = { kind, x: cat.x < a.width / 2 ? a.width * 0.75 : a.width * 0.2,
+              y: kind === "butterfly" || kind === "laser" ? floor - 60 : floor, vx: 5, vy: 0, ticks: 250 };
+            say(kind === "zoomies" ? "ZOOMIES!!" : "play time!", 22);
+          }
+        }
+        const toy = cat.toy;
+        if (toy) {
+          const ground = floor + ht - 36 * scaleOf();
+          toy.ticks--;
+          if (toy.kind === "yarn" && !toy.held) {
+            toy.vy += 3; toy.y += toy.vy; toy.x += toy.vx; toy.vx *= 0.97;
+            if (toy.y >= ground) { toy.y = ground; toy.vy = Math.abs(toy.vy) > 6 ? -toy.vy * 0.6 : 0; }
+          } else if (toy.kind === "mouse") {
+            if (cat.tick % 25 === 0 || Math.abs(toy.x - cat.x) < w * 0.5) toy.vx = (toy.x >= cat.x ? 1 : -1) * (6 + Math.random() * 6);
+            toy.x += toy.vx; toy.y = floor + ht - 24 * scaleOf();
+          } else if (toy.kind === "laser") {
+            if (cat.tick % 14 === 0) { toy.goX = Math.random() * a.width; toy.goY = floor - Math.random() * 160; }
+            if (toy.goX !== undefined) { toy.x += (toy.goX - toy.x) * 0.3; toy.y += (toy.goY - toy.y) * 0.3; }
+          } else if (toy.kind === "butterfly") {
+            toy.x += toy.vx; toy.y = floor - 70 + Math.sin(cat.tick / 5) * 55;
+          }
+          if (toy.x <= 0 || toy.x >= a.width - 40) { toy.vx = -toy.vx; toy.x = clamp(toy.x, 0, a.width - 40); }
+          if (toy.ticks <= 0) { cat.toy = null; cat.mode = "happy"; cat.timer = 30; cat.hearts = 25; say("that was fun", 28); }
+        }
+        if (cat.boxWait > 0) cat.boxWait--;
         const food = cat.food;
         if (food) {
           const rest = floor + ht - 44 * scaleOf();
@@ -245,6 +299,20 @@
             say(food.kind === "water" ? "slurp" : ["nom", "nom nom", "munch"][food.bites % 3], 9);
           }
           if (cat.timer <= 0) { cat.food = null; cat.mode = "happy"; cat.timer = 36; cat.hearts = 25; say(pick(food && food.kind === "water" ? "water" : "yum"), 28); }
+        } else if (cat.mode === "tobox" || cat.mode === "boxed") {
+          if (!cat.box) { cat.mode = "fall"; cat.vy = 0; }
+          else {
+            const gx = cat.box.x + 50 * scaleOf() - w / 2, gy = cat.box.y - ht * 0.45;
+            if (cat.mode === "boxed") {
+              cat.x = gx; cat.y = gy;
+              if (--cat.timer <= 0) { cat.mode = "fall"; cat.vy = -18; cat.boxWait = 150; }
+            } else {
+              cat.x += clamp(gx - cat.x, -14, 14);
+              cat.y += clamp(gy - cat.y, -18, 18);
+              cat.dir = gx >= cat.x ? 1 : -1;
+              if (Math.abs(gx - cat.x) < 2 && Math.abs(gy - cat.y) < 2) { cat.mode = "boxed"; cat.timer = 200; say("comfy", 25); }
+            }
+          }
         } else if (cat.mode === "yawn") {
           cat.y = floor;
           if (--cat.timer <= 0) { cat.mode = "sleep"; cat.timer = 120 + Math.floor(Math.random() * 150); }
@@ -253,6 +321,23 @@
           if (--cat.timer <= 0) cat.mode = "walk";
         } else if (cat.mode === "walk") {
           if (cat.y < floor - 1) { cat.mode = "fall"; cat.vy = 0; }
+          else if (!food && cat.box && cat.boxWait === 0 && Math.random() < 0.03) { cat.mode = "tobox"; }
+          else if (!food && toy) {
+            // Chase the toy, and hop when it is within reach
+            const zoom = toy.kind === "zoomies";
+            const goal = zoom ? (cat.dir > 0 ? maxX : 0) : clamp(toy.x - w / 2, 0, maxX);
+            const away = goal - cat.x;
+            const run = speed * (zoom ? 3.5 : 1.7);
+            cat.y = floor;
+            if (zoom) {
+              if (Math.abs(away) <= run) cat.dir = -cat.dir;
+              cat.x += cat.dir * run;
+              if (Math.random() < 0.08) { cat.mode = "fall"; cat.vy = -26; }
+            } else if (Math.abs(away) <= w * 0.3) {
+              if (toy.kind === "yarn" && toy.y > floor) { toy.vx = cat.dir * (14 + Math.random() * 10); toy.vy = -18; say("bap!", 10); cat.mode = "fall"; cat.vy = -14; }
+              else if (Math.random() < 0.15) { cat.mode = "fall"; cat.vy = -28; say(toy.kind === "mouse" ? "gotcha!" : "!", 12); if (toy.kind === "mouse") cat.hearts = 25; }
+            } else { cat.dir = away > 0 ? 1 : -1; cat.x += cat.dir * Math.min(run, Math.abs(away)); }
+          }
           else if (food) {
             cat.y = floor;
             // Stop with the mouth right over the food
@@ -339,6 +424,28 @@
     const step = WALK[Math.floor(cat.tick / pace) % 4];
     // Grows or squeezes the picture while keeping the paws on the ground
     const squeeze = (x, y) => [{ translateY: H * (1 - y) / 2 }, { scaleX: cat.dir * x }, { scaleY: y }];
+    const drag = React.useRef(null);
+    if (!drag.current) {
+      const make = (key) => {
+        let from = null;
+        return RN.PanResponder.create({
+          onStartShouldSetPanResponder: () => true,
+          onPanResponderTerminationRequest: () => false,
+          onPanResponderGrant: () => { const it = cat[key]; if (it) { from = { x: it.x, y: it.y }; it.held = true; } },
+          onPanResponderMove: (event, g) => {
+            const it = cat[key], a = size.current;
+            if (!it || !from || !a) return;
+            it.x = clamp(from.x + g.dx, 0, a.width - 60);
+            it.y = clamp(from.y + g.dy, 0, a.height - 50);
+            redraw((n) => n + 1);
+          },
+          onPanResponderRelease: (event, g) => { const it = cat[key]; if (it) { it.held = false; it.vx = g.vx * 20; it.vy = g.vy * 20; } },
+          onPanResponderTerminate: () => { const it = cat[key]; if (it) it.held = false; },
+        });
+      };
+      drag.current = { box: make("box"), toy: make("toy") };
+    }
+
     let pose = step;
     let transform = [{ scaleX: cat.dir }];
     if (cat.mode === "held") {
@@ -369,6 +476,8 @@
     } else if (cat.mode === "scared") {
       pose = "sit";
       transform = [{ translateX: cat.tick % 2 ? 4 : -4 }, { scaleX: cat.dir }];
+    } else if (cat.mode === "boxed") {
+      pose = cat.tick % 40 < 2 ? "blink" : cat.tick % 80 < 40 ? "sit" : "happy";
     } else if (cat.mode === "sit") {
       pose = cat.timer % 30 < 2 ? "blink" : cat.tick % 16 < 8 ? "sit" : "sit2";
     } else if (cat.mode === "climb") {
@@ -426,11 +535,27 @@
       },
         // pointerEvents "none" so touch positions are measured from the box, not the turned picture
         h(RN.View, { pointerEvents: "none", style: { width: W, height: H } },
-          h(RN.Image, { source: { uri: ART[colorOf()][pose] }, fadeDuration: 0, style: { width: W, height: H, transform } }),
+          h(RN.View, { style: { width: W, height: H, transform } },
+            h(RN.Image, { source: { uri: ART[colorOf()][pose] }, fadeDuration: 0, style: { width: W, height: H } }),
+            // The hat turns and squishes together with the cat
+            store.hat && store.hat !== "none" && pose !== "held" ? h(RN.Image, { source: { uri: PICS["hat_" + store.hat] }, fadeDuration: 0,
+              style: { position: "absolute", width: W * 18 / 34, height: H * 14 / 30,
+                left: W * ((HEAD[pose] || [22.5, 5])[0] - 9) / 34, top: H * ((HEAD[pose] || [22.5, 5])[1] - 11) / 30 } }) : null),
           bubble,
           hearts,
           cat.mode === "sleep" ? label("zzz", cat.tick % 32 < 16 ? "z" : "zZ", { top: 6 - (cat.tick % 16), fontSize: 14, color: "#aaa5c3" }) : null,
-          store.name ? label("name", store.name, { bottom: -14, fontSize: 12 }) : null)));
+          store.name ? label("name", store.name, { bottom: -14, fontSize: 12 }) : null)),
+      // Drawn after the cat so the cat sits inside the box
+      area && cat.box && h(RN.View, { key: "box", ...drag.current.box.panHandlers,
+        style: { position: "absolute", left: cat.box.x, top: cat.box.y, width: 100 * scaleOf(), height: 69 * scaleOf() } },
+        h(RN.View, { pointerEvents: "none" }, h(RN.Image, { source: { uri: PICS.toy_box }, fadeDuration: 0, style: { width: 100 * scaleOf(), height: 69 * scaleOf() } }))),
+      area && cat.toy && cat.toy.kind !== "zoomies" && h(RN.View, { key: "toy",
+        ...(cat.toy.kind === "yarn" ? drag.current.toy.panHandlers : {}), pointerEvents: cat.toy.kind === "yarn" ? "auto" : "none",
+        style: { position: "absolute", left: cat.toy.x, top: cat.toy.y } },
+        h(RN.View, { pointerEvents: "none" }, h(RN.Image, { fadeDuration: 0,
+          source: { uri: PICS["toy_" + (cat.toy.kind === "butterfly" ? "fly" + (cat.tick % 4 < 2 ? 0 : 1) : cat.toy.kind)] },
+          style: { width: ({ yarn: 36, mouse: 42, butterfly: 34, laser: 16 })[cat.toy.kind] * scaleOf(),
+            height: ({ yarn: 36, mouse: 25, butterfly: 30, laser: 16 })[cat.toy.kind] * scaleOf() } }))));
   }
 
   function Settings() {
@@ -459,6 +584,15 @@
         style: { color: "#fff", backgroundColor: "#3a3b41", borderRadius: 10, padding: 10, marginHorizontal: 40, textAlign: "center" },
       }),
       title("Cat color"), choose("color", ["black", "orange", "white"], "black"),
+      title("Hat"), h(RN.View, { style: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center" } },
+        HATS.map((name) => h(RN.TouchableOpacity, { key: name, onPress: () => { store.hat = name; update((n) => n + 1); },
+          style: { padding: 8, margin: 3, borderRadius: 10, backgroundColor: (store.hat || "none") === name ? "#5865f2" : "#3a3b41" } },
+          name === "none" ? h(RN.Text, { style: { color: "#fff" } }, "None")
+            : h(RN.Image, { source: { uri: PICS["hat_" + name] }, style: { width: 36, height: 28 } })))),
+      title("Play (or type /play in a chat)"), h(RN.View, { style: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center" } },
+        Object.keys(TOYS).map((kind) => h(RN.TouchableOpacity, { key: kind, onPress: () => { inbox.play = kind; },
+          style: { padding: 8, margin: 3, borderRadius: 10, backgroundColor: "#3a3b41" } },
+          h(RN.Text, { style: { color: "#fff" } }, TOYS[kind])))),
       title("Walking speed"), choose("speed", ["slow", "medium", "fast"], "medium"),
       title("Size"), choose("size", ["small", "medium", "big"], "medium"),
       title("Feed (or type /food in a chat)"), feed,
@@ -481,6 +615,22 @@
         const picked = args && args[0] && args[0].value;
         const all = Object.keys(FOODS);
         inbox.food = FOODS[picked] ? picked : all[Math.floor(Math.random() * all.length)];
+      },
+    });
+  }
+
+  function registerPlay() {
+    const choices = Object.keys(TOYS).map((value) => ({ name: TOYS[value], displayName: TOYS[value], value }));
+    return vendetta.commands.registerCommand({
+      name: "play", displayName: "play",
+      description: "Play with your cat", displayDescription: "Play with your cat",
+      applicationId: "-1", inputType: 1, type: 1,
+      options: [{ name: "value", displayName: "value", description: "What to play", displayDescription: "What to play",
+        type: 3, required: false, choices }],
+      execute: (args) => {
+        const picked = args && args[0] && args[0].value;
+        const all = Object.keys(TOYS).filter((k) => k !== "stop");
+        inbox.play = TOYS[picked] ? picked : all[Math.floor(Math.random() * all.length)];
       },
     });
   }
@@ -542,7 +692,7 @@
         vendetta.patcher.before("jsx", runtime, addToLayer),
         vendetta.patcher.before("jsxs", runtime, addToLayer),
       ];
-      for (const [what, start] of [["/food", registerFood], ["message reactions", watchMessages]]) {
+      for (const [what, start] of [["/food", registerFood], ["/play", registerPlay], ["message reactions", watchMessages]]) {
         try { unpatches.push(start()); }
         catch (e) { vendetta.logger.error("Walking Cat: could not set up " + what, e); }
       }
