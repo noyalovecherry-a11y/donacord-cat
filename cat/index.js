@@ -111,6 +111,8 @@
       const list = props.children;
       if (!Array.isArray(list) || !list.length || !list.every((c) => c && c.type === Boundary)) return;
       attached = true;
+      // Never add a second cat, even if the plugin was loaded twice
+      if (list.some((c) => c.key === "walking-cat")) return;
       // If we only switched oneko on to get the layer drawn, keep it hidden
       const others = startedOneko ? list.filter((c) => c.key !== "oneko") : list;
       args[1] = { ...props, children: [...others, h(Boundary, { key: "walking-cat" }, h(Cat, { gap: 90 }))] };
