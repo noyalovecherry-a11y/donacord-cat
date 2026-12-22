@@ -62,6 +62,38 @@
       eat2: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARAAAADwCAYAAADIOTsjAAADnklEQVR42u3dsW3bQBiG4U9BKs8QZIMEGUAzGMgEV1stS9cp3dq1JgjgMrUHCDJDZnBLTxCRwZnk8fQ8rSHblIwXP+EfxwQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANp1qP0GpQxjzevP54eDjwH26YO3ABAQQEAAAQEEBEBAAAEBWvIxlXsej48/an+H0Z4ImEAAAQEQEEBAAAEBBARAQAABAQQEEBBAQAAEBBAQQEAAAQFIMuM8ENo2dV6L81T8fSz592ECAQQEEBBAQAABARAQQECA2AMh7/V//BnP5Rlrfr49krY//ym1fx9Tn78JBHALAwgIICCAgAAICCAgQOyBsJoZewBZck+ALL3nYwIB3MIAAgIgIICAAAICCAhA7IGQFc6TYPE9HRMIICCAgAAICCAggIAAAgKQuXsgM857qDrPYOnnVnDZzdPzxa+/3t2m5z2G3j8fEwjgFgYQEAABAQQEEBBAQIDYA4HsYw+h9/fXBAK4hQEQEEBAAAEBBAQQEIB0tAey9/NCShlGewzpdo9k73scJhBAQAABAQQEQEAAAQEEBIg9kKz33JgsvCeS7fdYNuU8D++fCQQQEEBAAAEBEBBAQAABAWIPJPvYE8nO9zTABAIICICAAAICCAggIICAAKST58LEngeYQAABARAQQEAAAQEEBBAQgDkOrf+CpQyjPQ/Yxul0bwIB3MIAAgIICCAg3gJAQAABAeI8EK7D96+fql7/889f128CAdzCAAgIICCAgAACAiAgQOyB0L6pPYepPYq970n0fv0mEEBAAAEBBAQQEAABAQQEiD2Q/3A+P0w9u8ZzY7LdeRd739Nw/SYQQEAAAQEEBEBAAAEBBAToyKH3CyxlsCcC/3A63admD8sEAriFAQQEEBBAQAAEBBAQIM4DYTU3T89Vr3+9u3V9rs8EAggIICCAgAACAiAggIAAsQfC9HkLS59H0vqeQ61fXz5Xvf7Y+PXVfn61532YQAC3MICAAAICICCAgAACAsQeCLGH8j5eXn5f/Prx+K3p79/6c11MIIBbGEBAAAEBEBBAQAABAWIPhNgTWcfSexj2PEwggIAAAgIICICAAAICCAgQeyC7MeP/5OOV//xs+fu1fh5JKvc0Gvj8TCCAgAACAiAggIAAAgIICHA9Dt4CtlTKMKbvPSMTCICAAAICCAggIICAAAgIsJY3ltvCmOcWKikAAAAASUVORK5CYII="
     }
   };
+  const PICS = {
+    steak0: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAACwCAYAAAB+UOAuAAACjklEQVR42u3dsU0rQQBF0WdEHU5xYockljNiGjCUQRWUATRATIacEEICKY2YDjySR8vO7J5TwEf479VYelomAQAAAAAAAAAAAAAAAAAAAAAAAGBMCx/Baevl6jjn3//r99szcsKFjwAEBAICAYGAAAGBgCB2oHS643y+v8z6Adns9rEjOYFAQCAgEBAgIBAQCAhiB8r8dpzD/UPXD8D26TF2JCcQCAgEBAICBAQCAgFB7ED5/52ndsfpfafpXe3OVNqRxt6JnEAgIBAQCAgEBAgIBASZ8Q7U+s6zfX0e9T/gcHsXO1G63YmcQCAgEBAICAQECAgEBJnwDjT1nad2pxn755dc3VwP+u//vH1MeidyAoGAQEAgIBAQICAQEDTs0kfQt9odp3ancQIBAgIBgYBAQICAQECQbncg9/e0beo7Tun5KL0vVHo+N7v9seZ9IScQ+AoHAgIBgYAAAYGAIN4HSqv375T+btvQ9wfN/X4gJxAICBAQCAgEBAICBASxA8UOkw7vB8rE32dyAoGAQEAgIBAQICAQEMQOlHP/rtfc/27c0DtN6ztM6flwAoGvcCAgQEAgIBAQCAjI2TtQ6X6U0v0qtfcHxf0/PoQKm92+6vl2AoGvcCAgEBAgIBAQCAjifaB4X4gpvu/jBAIBgYBAQICAQEAgIOjYYugfsF6uRn1fyE6USe88Q7/v4wQCAYGAQECAgEBAICCIHSi97kSZ+c7U+vs4Y+88TiAQEAgIBAQICAQEAoLYgTLWTlTifqI0veOk8n4qJxD4CgcCAgQEAgIBgYCAdLsDxY4UO44TCAQECAgEBAICAYGAgNiB0tqO1Lup7zhOIBAQCAgEBAgIBAQCAgAAAAAAAOjMHzV8nNR9qo4DAAAAAElFTkSuQmCC",
+    steak1: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAACwCAYAAAB+UOAuAAACeUlEQVR42u3dPU4CQQCG4Q/jKSyInTRQ2hAaY+0FkGNwCg/gAZQLWBsbQ2OJjbZeBG8AxWSzO7PP05r4Q3gzJl9mSQAAAAAAAAAAAAAAAAAAAAAAAADo08RLcNp8OjuO+e///vvxHjnhwksAAgIBgYBAQICAQEAQO1Aq3XkOn7tRvz6L1Tp2JCcQCAgEBAICBAQCAgFBlS69BGX2m23Vv//y5Sld7mCL1frY8o7kBAIBgYBAQCAgQEAgIIj7QKn1PtDz9ZV3SbrbmVJ4H6nvncgJBAICAYGAQECAgEBAEDtQqn0u3OGj05+/f3iMnSjV7kROIBAQCAgEBAICBAQCgtiBMtb7QMu31wx5J7q5v+30+/++fzW9EzmBQEAgIBAQCAgQEAgI4vOByDB3nNKdxgkECAgEBAICAQECAgFB3AdKnc99K72PM/T7QPFcuZTcF3ICgX/hQEAgIBAQICAQEMR9oGqV7jix8ziBAAGBgEBAICBAQCAgiB2oC+fucywWd51+PlAaf65cev78ICcQCAgEBAgIBAQCAgEBcR8odppUuMOUPvfNCQQCAgEBAgIBgYBAQBA7EANV+32ZvpV+/o8TCPwLBwICAQECAgGBgCB2IEiL932cQCAgEBAICBAQCAgEBLEDQfrYebq+7+MEAgGBgEBAgIBAQCAgqNik9T9wPp0dT3398Lkr+v77zTZ2mjS78ziBQEAgIBAQICAQEAgIYgdKqzsP6XTHOafvnccJBAICAYGAAAGBgEBAEDtQat2Jzhn7jtT6juMEAgGBgEBAgIBAQCAgiB1otEp3pNq1vuM4gUBAICAQECAgEBAICAAAAAAAAKAy/+zKevKZxuuCAAAAAElFTkSuQmCC",
+    steak2: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAACwCAYAAAB+UOAuAAACN0lEQVR42u3dsU3DUBSG0T+IKSgiOtKEkgbRMQA9oqPJAEzBAAyAsgWiiWgokwZaFjETYKG8WH5+OadFSUSUT9fS1bMTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAODQZr4C+izni67k9bufr6Z/Yyd+IiAgEBAICAQECAgEBLEHIpPc82w366L3v7y5T8t7JBMIBAQCAgGBgAABgYCgYqe+Avp8PDwVvf4Ae6Su5j2RCQQCAgGBgEBAgIBAQBDngcg0zwO9nJ8N+vnXr88Z8rzR0HsiEwgEBAICAYGAAAGBgCD2QKTOPc/7492gn//99pmW90QmEAgIBAQCAgEBAgIBQdwXjtS55ynd05hAgIBAQCAgEBAgIBAQxHkgMsX7ttVu7PNCJhC4hAMBgYBAQICAQEAgIBAQICAQEAgIBAQCAgQEcV848v/zKKuk6LzQxe3VqP/f1O9LZwKBgEBAICAQECAgEBDEHohUuieqfA9Tet83EwgEBAICBAQCAgGBgCD2QMSeKA0+f6j0+T8mELiEAwGBgAABgYBAQBB7IEiL531MIBAQCAgEBAgIBAQCgtgDQcbY8wx93scEAgGBgEBAgIBAQCAgiD0QscdJg3seEwgEBAICAQECAgGBgCD2QJB99jgpfL6RCQQu4UBAgIBAQCAgEBDwp5mvoG3L+aLr+/t2s84x73FMIBAQCAgEBAgIBAQCgtgDkePcE7W+xzGBQEAgIBAQICAQEAgIAAAAAAAAYGJ+AXdkYhiC4cNsAAAAAElFTkSuQmCC",
+    fish0: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAACwCAYAAAB+UOAuAAACZElEQVR42u3dMVLCUBSG0Ytjb02DbSigsKJ1E6nZgS1LSOsOrCxYibUUUtOwDFyBSXFl8l5yTsvIKMw3L+M/gQgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4L8tvARM2WbV3PoeP13OqQYevMQgIBAQCAgEBAgIBATleoyZ7wBTl905an9/l4dj/xN0bWoncgKBSzgQEAgIBAQICAQEYQeKsXac14+veb/D+92t5h0pvfM4gcAlHAgIEBAICAQEAoKwA0Wh/+ef/Y6TlH79Bnak7E5U+s7jBAIBgYBAQICAQEAgIAg7UMx15zmfL72PN82q6OeP7I6UvN+o9J3HCQQCAgGBgAABgYBAQFCxRek7z/vrU+/j2+d1lLwzTX0nyv5+Y7t2bfh+IHAJBwICAQECAgGBgCBmej/Q2PfzDO08lG1ohyp9J3ICgYBAQCAgQEAgIBAQhM+Fi2K/3ybc74MTCAQEAgIEBAICAYGAQECAgEBAICAQECAgEBAICGI29wMNfT9K7He9nxt3/P6Z9iv4sqn7+e/s7fPkBAIEBAICAYGAAAGBgCDq/Fy4oZ2o3a7nvRNNXLvNfX/T8nB0AoFLOEBAICAQEAgIEBBEnd8PZCeKSe88g/eLDenaW807kRMIBAQCAgGBgAABgYCgYIvSf8HNqrllfn7uO1L2fp30znPn9z+7E127NvX3O4HAJRwICAQEAgIEBAKCsANFrTtS7cbecUrfiexA4BIOBAQCAgQEAgIBQdiBIKa4E2V3MicQCAgEBAICAQECAgEBAAAAAAAAAAAAAAAAAAAAAAAAAPzhFz1wj9yqerJoAAAAAElFTkSuQmCC",
+    fish1: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAACwCAYAAAB+UOAuAAACN0lEQVR42u3dIVLDUBSG0VsGj66pDiKIKiybiK5FYbuELAOF6ErwNdE1LCOsgDxxycx7zTkWyJQw37zM/FMaAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8t51bwD3rD9289PXrbUo18OAWg4BAQCAgEBAgIBAQ1OvRLYjUjlC77M7R+t9nf74sX2AcUjuREwg8woGAQEAgIEBAICAIO1C0uiO8fX63/QueXueWd6T0zuMEAo9wICBAQCAgEBAICMIOxH1K71iFHSm7E9W+8ziBQEAgIBAQICAQEAgIwg60WdN0W/x61x2qvn5kd6Tk+41q33mcQCAgEBAICBAQCAgEBGEH2qzSDpPdcda+fqy8E5VenxMIPMIBAgIBgYBAQICAIOxA4fN/YoM7mRMIPMIBAgIBgYBAQCAgIOxA4f/C4QQCAYGAAAGBgEBAICAgNrQDXW/TLhKfb+P9QjiBQEAgIBAQICAQEAgIwg50l96PT8vfcOzXfQFrX39lH19XJxAgIBAQCAgEBAgIBARhB6I9w8tz6uf354sTCDzCAQICAYGAQECAgCDsQER1O0/x/+6VjMPc8k7kBAIBgYBAQCAgQEAgIAg7ENHm+3XSO0/2+pXvRE4gEBAICAQEAgIEBAKCiu3cgmX9oZtbfv1r7zi1/31KO9HPOKTunxMIPMKBgEBAICBAQCAgCDsQRI07UXYncwKBgEBAICAQECAgEBAAAAAAAAAAAAAAAAAAAAAAAAAAwB9+Ad7TbW2WD4CdAAAAAElFTkSuQmCC",
+    fish2: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAACwCAYAAAB+UOAuAAACBUlEQVR42u3dsU3DUBiF0WvEEjSunSKpaVnCNRvQMkLGoKLIJNS4wHUWCRMQS3mYvDzOaZFCFOnTH+kKkwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAv63zEdCybT+czv18Os5FDdz5iEFAICAQEAgIEBAICOp17yMgDe88D6+H8y+wH4t2IhcIfIUDAYGAQECAgEBAEDsQ5Co7jwsEvsKBgAABgYBAQCAgiB2I2FkuUPpctdp3HhcIBAQCAgEBAgIBgYAgdiBymzvP09tH2S94fizakWrfeVwgEBAICAQECAgEBAKC2IFIozvPgqXXn+ejCwQICAQEAgIBAQICAUHsQKS556YNQ5+WdyIXCAQEAgIBgYAAAYGAIHYgcp2dBRcIBAQCAgQEAgIBgYAgdiCqNB3nLgX/n2ft58K5QICAQEAgIBAQICAQEMQORGrciQ6fX6u+v5f3yQUCBAQCAgGBgAABgYAgdiDy5zvRuNsU7UTjblP0/mr//0YuEAgIBAQCAgQEAgIBQexA5H/uRIt/j7RkP55ueSdygUBAICAQEAgIEBAICGIHIo0+d27t1698J3KBQEAgIBAQCAgQEAgIYgeCtLgTuUAgIBAQCAgEBAgIBAQV63wEtGzbD6s+184FAgGBgEBAICBAQCAgAAAAAAAAAAAAAAAAAAAAAAAAAIAffAOmQ1s2duo0nwAAAABJRU5ErkJggg==",
+    shark0: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAACwCAYAAAB+UOAuAAAC9klEQVR42u3dMWpUQRzH8d+TTW1vkVoQJZDGE5gT5AaC2NiksbGy2SaNzSLkBp5AT5BGEEWwtrC3toid5Rt0GGfm5fNpl2zCsF/mkT8zu4RNe3h8/2bt9S/fvy1W6d/dsQQgIBAQCAgEBAgIBATj2lmCbHrO8+T5y/U3OOzNiexAICAQEAgIEBAICAQEMQci8815sAOBgEBAgIBAQCAgEBDEHAhizpa/Ow9lBwKPcCAgEBAICBAQCAhiDkSc99nivXl2IPAIBwICAYGAAAGBgCDmQDGHiDnPBtfXDgQCAgGBgEBAgIBAQBBzoIw6J2ht9DlP7XmY0r1po/tw2Me9cOARDgQEAgIEBAICAUHMgTLjnMZ5mzjvYwcCj3AgIEBAICAQEAgIYg4Ucx7+83mh2e/NswOBgEBAICAQECAgEBAMbBn9vEbp3q7c8nvdMvm9a73X171w4BEOBAQCAgQEAgIBQW7xHKj3eY3aOZA5Tsyh0u77jexAICAQEAgIBAQICAQEA9uNfi+XOQ52IBAQICAQEAgIBAQCAgQEAgIBgYAAAYGAQEAgIOCPXe0b3H1zufr6qx+fV19/fe/R0D9f8vPFhU+RHQgQEAgIBAQCAgQEAoIRLaV74d5/+lj1C64ePJ56gZ5+vV59/fLtu6H//otn51Ovf+v1rf3+IDsQeIQDAYGAQECAgEBAMLBd6f/cZyenTedEsyvNWUafE/V2dnKamb8fyg4EAgIBgYBAQICAQECQie+Fq50T5Wj9/c9/HWXk8z6kao5T+/nKYX8z8pzIDgQCAgGBgEBAgIBAQDCwpfcfULqXrtbo55VqzwuVziPVzmlSO8fp/PmpnROV7o2zA4FHOBAQCAgEBAgIBASZ+DxQa63nCMXzSp3VzilKc57ec5run5/G54nsQCAgEBAICAQECAgEBHEeiLQ5z1I6r7L1OVDr9S+tnx0IPMKBgEBAICBAQCAgiDkQ6TOnwA4EAgIBAQICAYGAQEAAAAAAAAAAm/IbVa641oj6zUsAAAAASUVORK5CYII=",
+    shark1: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAACwCAYAAAB+UOAuAAACnklEQVR42u3dsU0rQRSG0d+InA6ISZAsuQdcATUgEhInlODECYlFDVQAPSAhkRDTgSswDaAdwWqZ2eGcFL2n99Z8uitdzXgRunZ5fnEc+vn758fCU/q9E48ABAQCAgGBgAABgYCgXaceQbre81zd3g//BfutPZEJBAICAYGAAAGBgEBAEHsgMr89DyYQCAgEBAgIBAQCAgFB7IEg9mz52XkoEwi8woGAQEAgIEBAICCIPRBx3qfHe/NMIPAKBwICAYGAAAGBgCD2QLGHiD1Ph8/XBAIBgYBAQCAgQEAgIIg9UHrdM5S0vucZex6mdG9a617227gXDrzCgYBAQICAQEAgIIg9UJwnwedjAoGAQEAgIBAQICAQEMQeiC5MfV5o7ns4EwgEBAICAYGAAAGBgCD2QMSeqMfzViYQCAgEBAICAQECAgFBwxZxr5jfgo6N/f4fEwi8woGAQECAgEBAICAQEAgIEBAICAQEAgIEBAKCuBfuTxXPe3R+bxkmEAgIBAQICAQEAgIBQeyB+NbZw27w54e7jYdkAgECAgGBgEBAgIBAQBDfD5TZfX/Q89vr4J/fPT41/f/b3FzP+vOZ+vmO/f4gEwi8woGAQEAgIEBAICCI80DdKu1ZWt8T1bZerjLne/lMIBAQCAgEBAICBAQCgtgDkf+5x0nn399kAoGAQEAgIBAQICAQEMS9cJnrvW9p/N6z0nmksXuajN3jVP58x+6JSvfGmUDgFQ4EBAICAQECAgFBnAeqprSnWC9Xx5r/vrF7itKep/aepvbnO/V5IhMIBAQCAgGBgAABgYAgzgORac6zlM6r9L4Hmvr5l56fCQRe4UBAICAQECAgEBDEHojU2VNgAoGAQECAgEBAICAQEAAAAAAAAEBXvgB7RpKg88wY7QAAAABJRU5ErkJggg==",
+    shark2: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAACwCAYAAAB+UOAuAAACPUlEQVR42u3dwUkDQRTH4f+G1OE5l4CQHrQWO0gJuXgO1pAKYg+C4MWzjZgGQp6YQGZnvu8qiCz8eIOPnZ1C19YPq99LP//6+Z48pf9beAQgIBAQCAgEBAgIBATtWnoE6XrP8/SyvfwL9jt7IhMIBAQCAgEBAgIBgYCgT/7HH+8DeUomEAgIBAQCAgQEAgIBQeyBIPZkJhA4woGAQEAgIEBAICCIe+Egvd+bZwKBIxwICAQEAgIEBAKC2ANBmtzzmEDgCAcCAgEBAgIBgYAg9kDQo/f9Lu6FA0c4EBAICBAQCAgEBLEHIuO9T1Op9iRzf9/HBAIBgYBAQICAQEAgIIg9EBn03rTi+znVnqj1PY8JBAICAYGAAAGBgEBAEHsgMub3ccrfX+yJWt/zmEAgIBAQCAgQEAgIBAQzNnkEseeJ7/+YQOAIBwICAQECAgGBgEBAgIBAQCAgEBAICBAQCAjiXjhuoHxfpfN710wgEBAgIBAQCAgEBAICYg8Ue6LYE5lAICAQECAgEBAICAQExPeByJ++P3T8/Ljr3/f6dkjL3w8ygcARDgQEAgIBAQICAUG8DwRnPT9uMuf3lUwgEBAICAQEAgIEBAKC2AORMfc46fxeOxMIBAQCAgGBgAABgYAg7oUjfd4bV+5x7vz3Xbsnqu6NM4HAEQ4EBAICAQECAgFB7IEgc9wT2QOBIxwICAQECAgEBAKC2ANBRnzfyQQCRzgQEAgIBAQICAQEAAAAAAAAAAAAAAAAADdwAiFDbZ/cq2kNAAAAAElFTkSuQmCC",
+    water0: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAACwCAYAAAB+UOAuAAACh0lEQVR42u3dIU4DQQCF4VfSI6DRVNSAgmBQWGTDIcBgUVgMHIIgsSgMAQWmAjSaO4DCbpMOk51dvs+SIFr+TNOXWSahafOt7e+uny8/PyZepf5seAlAQCAgEBAICBAQCAjaNfUSpOmd5/DuvfsXLGZ2IicQCAgEBAgIBAQCAgEBsQONj53ICQQCAgEBAgIBgYBAQEDsQBnkfR+cQCAgQEAgIBAQCAgEBMQORNwXcgKBgEBAgIBAQCAgEBDwy3f8cd+ny+NiFjuREwgEBAICAQECAgGBgCB2INLaTrRqx1nFfSAnEAgIBAQCAgQEAgIBQexAGeYOk4E/161056lt7DuSEwgEBAICAYGAAAGBgCB2oPS107yeXniXe7R7c5kx70xOIBAQCAgEBAICBAQCgvzjHWjVztP3TnO+f+KvoMDV821a3plq70ROIBAQCAgEBAICBAQCgox4B6q985TuNNd7bb8BZy/+CFNxZ6q9EzmBQEAgIBAQCAgQEAgIMuAdqPWdh9iJ0t9O5AQCH+FAQCAgEBAgIBAQNGxa+gu+3padP9/cmafke3w7Uew8Ff8+nUDgIxwICAQECAgEBAKCeC5c1r0v9HBwnJKdKP4/UPx/oKy98xw93cdz4cBHOBAQICAQEAgIBARxHygtfo9fqvQ+Em2/v04gEBAICBAQCAgEBAICUu0+UCrfF4L0eN/HCQQCAgGBgAABgYBAQCAgEBAgIBAQCAgEBAgIBAQCAgEBAgIBgYBAQCAgQECQETwXLp4bR4b73DcnEAgIBAQCAgQEAgIBgYBAQICAQEAgIBAQICAQEMR9oPzlfSHGre/7Pk4gEBAICAQECAgEBAICAAAAAAAAaMwPHGSIaYenzawAAAAASUVORK5CYII=",
+    water1: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAACwCAYAAAB+UOAuAAAB9klEQVR42u3dIU4DQRiG4a+EI1RXY2qKI/hadA9RhUVhURwCjcWTumJq0OjeAW4ASYfJzE6fxzZp0uy+mc3+mWkCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwltnoP3C5uPp2mds5fH0OfY9duMQgIBAQCAgEBAgIBAQxB0qjOc1+++AqN3T9/JiR50xWIBAQCAgEBAICBAQCgpzxHOivOU/rOc39zcZdUOBp95Ke50y150RWIBAQCAgEBAICBAQCggw8B6o95zGniTlT+p0TWYFAQCAgEBAICBAQCAgy4TmQOQ8xJ7ICgUc4EBAICBAQCAgEBFN0WfoFx4/Dr5/PV8uUvMc3J4o5T8X70woEHuFAQCAgQEAgIBAQxLlwOXW/0NvtXUrmRPH/QPH/QDl5zrN+f41z4cAjHAgIEBAICAQEAoLYD5Qe3+OXKt2PRN/X1woEAgIBAQICAYGAQEBAqu0HSuX9QpCG+32sQCAgEBAICBAQCAgEBAICAQECAgGBgEBAgIBAQCAgEBAgIBAQCAgEBAICBAQZ4Fy4ODeOTPfcNysQCAgEBAICBAQCAgGBgEBAgIBAQCAgEBAgIBAQxH6g/Od+IcbWer+PFQgEBAICAQECAgGBgAAAAAAAAAA68wNV8VrmGtRUrQAAAABJRU5ErkJggg==",
+    water2: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAACwCAYAAAB+UOAuAAAB8UlEQVR42u3dIU5DQRSG0R/SJaDRmBrqCB6LZhEoLKq2qouoxuIJDkwNGt09lB3QhDKZzn3nWJIm5b0vM8nNTBMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIBazqp/wfnl1d5j7mf7/VX6HTv3iEFAICAQEAgIEBAICGIOlE5zmo/HZ0+5o8V6mcpzJisQCAgEBAICAQECAgFBJjwHOjTnMachDedMredEViAQEAgIBAQCAgQEAoIUngNVn/M83TxM+gVZvW9iTmQFAls4EBAICBAQCAgEBCk5Bxp9zjP1OU7MkdJyTmQFAls4EBAICAQECAgEBCdsduwH7D63v/794nruv0w3h95PKxDYwoGAQECAgEBAICCIe+Hy1/NCr7f3GXlO5F64zdBznru3l7gXDmzhQECAgEBAICAQEMR5oFQ8r3HsnGn038ep/nytQCAgEBAgIBAQCAgEBKTZeaA0Pi8E6XjexwoEAgIBgYAAAYGAQEAgIBAQICAQEAgIBAQICAQEAgIBAQICAYGAQEAgIEBAkAL3wsW9cWTce9+sQCAgEBAICBAQCAgEBAICAQECAgGBgEBAgIBAQBDngfKf54Worfd5HysQCAgEBAICBAQCAgEBAAAAAAAAnJgfLPNS7lLeIZoAAAAASUVORK5CYII=",
+    catfood0: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAACwCAYAAAB+UOAuAAACcklEQVR42u3dMUpDQRSG0V/R2h3YpLERIY2L0EI7wUW4AGsX4CIEOy10D6kEsREhjTuwttANaF4xGeblzTmtxMjEjwlcbpIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOu25QjaOtw/+Cl5/Nvnu9ewoW1HAAICAYGAQECAgEBAEHOgmOP86fpkr+j5b56/Yk7kBgIBgYAAAYGAQEAgICDmQFn3nKd0jnM0n638+evLMuZEbiAQECAgEBAICAQEAgLS4RyodB8nhfs6tec4tZkTuYFAQCAgEBAgIBAQCAhiDpRp7uMMzUFKf39trfeJ0vn3F7mBQEAgIBAQCAgQEAgIYg6UWnOe1nOQsc+JMvJ9o2z4HMkNBAICAYGAQECAgEBAkI7nQLX3eTLyOcemf65c679v7J9b5wYCAYGAQEAgIEBAICDIhOdAY9/nycjnHJn4HGfqn1vnBgIBgYBAQCAgQEAgIMgGz4GG5jyzs6eVj7/4vuz6gO9375xPw/Mdsnw8TcmcyA0E3sKBgEBAICBAQCAgGLGd2k/wcbzo+oDnQ+eThf/Ciuf7UnnfyQ0EAgIBgYBAQICAQECQjj8XbmhfCGoq3fdxA4G3cCAgEBAgIBAQCAhiH4h/PNzOmj7/+dXSi+AGAgGBgAABgYBAQCAgiH2gGqa+L9R6zpPO50S1933cQCAgEBAICBAQCAgEBLEP1K2hOYp9IDcQICAQEAgIBAQICAQEmeg+UHy/ENncfR83EAgIBAQCAgQEAgIBgYBAQICAQEAgIBAQICAQEMQ+UNa5L8S0td73cQOBgEBAICBAQCAgEBAAAAAAAADAyPwCnheT/zRVuz8AAAAASUVORK5CYII=",
+    catfood1: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAACwCAYAAAB+UOAuAAACJklEQVR42u3dMUoDQRSA4RfR2hvYbGMjQhoPoYV2gofwANYewEMIdlroHVIFgo0IabyBtYWewB1wHGZ25/taCVkm/kzg8TQCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA2rdo/QGPDg6/a77/68fbouXna13q/KZux0cMAgIBgYBAQICAQEAQ5kDxxznKzen+6OuPl8Pozzfrbdbz3b58Rs7z9S51fjHxOZIbCAQEAgIBgYAAAYGAIDqeA+XOeWLic47ac6xctZ8vdb6150RuIBAQCAgEBAICBAQCgpjxHKj1fZ5ofM4RM5/j1N7XisL7Rm4gEBAICAQEAgIEBAKCmPAcKDXnGc6fR19/+XXV9QE/7N07n4rnm7J9OoucOZEbCHyFAwGBgEBAgIBAQNCw3dJv8H6y6vqAl6nziZXfwoLnuy687+QGAgGBgEBAICBAQCAgiI7/LlxqXwhKyt33cQOBr3AgIBAQICAQEAgIwj4Qv3i8G6q+/8X11ofgBgIBgYAAAYGAQEAgIAj7QCXMfV+o9pwnOp8Tld73cQOBgEBAICBAQCAgEBCEfaBupeYo9oHcQICAQEAgIBAQICAQEMRM94HC/xciprvv4wYCAYGAQECAgEBAICAQEAgIEBAICAQEAgIEBAKCsA8U/7kvxLzV3vdxA4GAQEAgIEBAICAQEAAAAAAAAEBjfgDVsG/Dw5mqjwAAAABJRU5ErkJggg==",
+    catfood2: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANAAAACwCAYAAAB+UOAuAAABtElEQVR42u3dsW3CUBSG0R8U1khDQ5OGhiUoQoeUIZglQ0RKFwqGoKKhQUhuskYKsgEuHk/G9jl9EumST8/S0zUJAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMB9k9Jf8Pa6uBkjfXX+vRQ1MDVCEBAICAQEAgIEBAKC5/WSwnue+fvh7s9v/z5GPeDv2Zf5dDjfVvv1reSeyAkEHuFAQCAgEBAgIBAQpMf3QKWuq+OoB7xsm0+O/gsrzvd0apxA4BEOBAQICAQEAgIBQbwXLlXeC9e2LwQ1Nft1vBcOPMKBgAABgYBAQCAgiH0gKvj5nHf69ze7xofgBAIBgYAAAYGAQEAgIIh9oBqGvi/U9T1PRn5PVHvfxwkEAgIBgYAAAYGAQEAQ+0Cj1XaPYh/ICQQICAQEAgIBAQICAUEGug8U3y9E+rvv4wQCAYGAQECAgEBAICAQEAgIEBAICAQEAgIEBAKC2AfKI/eFGLau932cQCAgEBAICBAQCAgEBAAAAAAAAPBk/gH9NDu7hZKY4gAAAABJRU5ErkJggg==",
+    heart: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABQCAYAAACdxrJZAAABVUlEQVR4Xu3bsREBUQBFUYwS9CIRq0RMBwIdEKtEvIle9EAH+4I3dz7mntyfdecHb8xaLkrHzfbdHHF7PZfN55PRz7dKD6iOgWEGhhkYZmCYgWEGhq3T+WlHXnf7dMS8aTG7o9NO/vbn8wbDDAwzMMzAMAPDDAwzMGxd78jLoXrE67nbyfUOD+L5Ycd7g2EGhhkYZmCYgWEGhhkYFn8Prp3v1RFxh345bzDMwDADwwwMMzDMwDADw/odXO7cf+cNhhkYZmCYgWEGhhkYZmBY/I9a/d7EjztNj9lvkN5f9gbDDAwzMMzAMAPDDAwzMCzu4OTXd3K7cxNvMMzAMAPDDAwzMMzAMAPD6h2cjN7J9M5NvMEwA8MMDDMwzMAwA8MMDMN3cNLu5NE7N/EGwwwMMzDMwDADwwwMMzBs+A5O0k5O7+eO5g2GGRhmYJiBYQaGGRhmYNgHJ6ZEAiO44c8AAAAASUVORK5CYII="
+  };
+  // What the cat says
+  const LINES = {
+    pet: ["purrrr~", "more pls", "hehe", "mrrrow", "i like you"],
+    yum: ["yum!!", "so good", "again?", "tummy happy"],
+    water: ["ahh~", "so fresh", "needed that"],
+    message: ["who dat?", "new msg!", "ooh, text", "read it!"],
+    scared: ["A SHARK?!", "NOPE NOPE", "HELP!!"],
+    gulp: ["*burp*", "tasted fishy", "who's scary now?"],
+    follow: ["wait up!", "what's that?", "coming!"],
+    held: ["not the tail!", "put me down!", "waaa", "hey!!"],
+    idle: ["meow", "hi :3", "feed me?", "i'm bored", "mrrp", "nice chat", "*stretch*"],
+    sleepy: ["*yawn*", "so sleepy"],
+  };
+  const pick = (kind) => LINES[kind][Math.floor(Math.random() * LINES[kind].length)];
 
   let unpatches = [];
   let timer = null;
@@ -106,7 +138,7 @@
     const [, redraw] = React.useState(0);
     const cat = React.useRef({
       x: 20, y: 0, vy: 0, dir: 1, mode: "walk", timer: 0, tick: 0, climb: -1,
-      startX: 0, startY: 0, squash: 0, crumbs: 0, touchedAt: 0, food: null, hearts: 0, say: "", sayTicks: 0, target: null, lastMessage: 0,
+      startX: 0, startY: 0, squash: 0, crumbs: 0, touchedAt: 0, food: null, hearts: 0, say: "", sayTicks: 0, sayLength: 0, target: null, lastMessage: 0,
     }).current;
     const size = React.useRef(null);
     size.current = area;
@@ -116,7 +148,7 @@
     // The settings page cat only takes food and messages when there is no floating cat
     const listens = !props.preview || !attached;
 
-    const say = (text, ticks) => { cat.say = text; cat.sayTicks = ticks; };
+    const say = (text, ticks) => { cat.say = text; cat.sayTicks = ticks; cat.sayLength = ticks; };
     const onFloor = () => cat.mode === "walk" || cat.mode === "sit" || cat.mode === "sleep" || cat.mode === "happy" || cat.mode === "yawn";
 
     React.useEffect(() => {
@@ -142,11 +174,11 @@
           cat.target = null;
           if (cat.mode === "climb") { cat.mode = "fall"; cat.vy = 0; }
           else cat.mode = "walk";
-          if (kind === "shark") { cat.mode = "scared"; cat.timer = 30; say("!!", 30); }
+          if (kind === "shark") { cat.mode = "scared"; cat.timer = 30; say(pick("scared"), 30); }
         }
         const food = cat.food;
         if (food) {
-          const rest = floor + ht - 40 * scaleOf();
+          const rest = floor + ht - 44 * scaleOf();
           // Falls spinning, then bounces twice
           if (food.y < rest || food.vy < 0) {
             food.vy += 2;
@@ -162,7 +194,7 @@
 
         if (listens && inbox.message !== cat.lastMessage) {
           cat.lastMessage = inbox.message;
-          if (!food && onFloor()) { cat.mode = "happy"; cat.timer = 20; say("\u{1F4AC}!", 20); }
+          if (!food && onFloor()) { cat.mode = "happy"; cat.timer = 20; say(pick("message"), 30); }
         }
 
         if (!props.preview && inbox.touch) {
@@ -172,7 +204,7 @@
           const onCat = touch.x > cat.x && touch.x < cat.x + w && touch.y > cat.y && touch.y < cat.y + ht;
           if (!onCat && !food && cat.mode === "walk" && Math.random() < 0.3) {
             cat.target = { x: clamp(touch.x - w / 2, 0, maxX), ticks: 70 };
-            say("?", 15);
+            say(pick("follow"), 22);
           }
         }
 
@@ -201,8 +233,8 @@
             food.x += (cat.x + cat.dir * w * 0.2 - food.x) * 0.3;
             food.y += (floor + ht * 0.35 - food.y) * 0.3;
           }
-          if (--cat.timer === 6) { cat.food = null; say("GULP", 20); }
-          if (cat.timer <= 0) { cat.mode = "happy"; cat.timer = 30; cat.hearts = 25; }
+          if (--cat.timer === 6) { cat.food = null; say("GULP", 14); }
+          if (cat.timer <= 0) { cat.mode = "happy"; cat.timer = 36; cat.hearts = 25; say(pick("gulp"), 30); }
         } else if (cat.mode === "eat") {
           cat.y = floor;
           cat.timer--;
@@ -212,7 +244,7 @@
             cat.crumbs = 6;
             say(food.kind === "water" ? "slurp" : ["nom", "nom nom", "munch"][food.bites % 3], 9);
           }
-          if (cat.timer <= 0) { cat.food = null; cat.mode = "happy"; cat.timer = 36; cat.hearts = 25; say("yum!", 20); }
+          if (cat.timer <= 0) { cat.food = null; cat.mode = "happy"; cat.timer = 36; cat.hearts = 25; say(pick(food && food.kind === "water" ? "water" : "yum"), 28); }
         } else if (cat.mode === "yawn") {
           cat.y = floor;
           if (--cat.timer <= 0) { cat.mode = "sleep"; cat.timer = 120 + Math.floor(Math.random() * 150); }
@@ -225,7 +257,7 @@
             cat.y = floor;
             // Stop with the mouth right over the food
             const side = food.x >= cat.x + w * 0.3 ? 1 : -1;
-            const goal = clamp(food.x + 16 * scaleOf() - w * (side > 0 ? 0.72 : 0.28), 0, maxX);
+            const goal = clamp(food.x + 26 * scaleOf() - w * (side > 0 ? 0.72 : 0.28), 0, maxX);
             const away = goal - cat.x;
             if (Math.abs(away) <= speed * 1.6) { if (food.vy === 0) { cat.mode = "eat"; cat.timer = 48; cat.dir = side; } }
             else { cat.dir = away > 0 ? 1 : -1; cat.x += cat.dir * speed * 1.6; }
@@ -244,9 +276,10 @@
               if (cat.dir < 0 && Math.random() < 0.75) { cat.mode = "climb"; cat.climb = -1; }
               cat.dir = 1;
             } else if (Math.random() < 0.004) {
-              cat.mode = "yawn"; cat.timer = 16;
+              cat.mode = "yawn"; cat.timer = 16; say(pick("sleepy"), 16);
             } else if (Math.random() < 0.01) {
               cat.mode = "sit"; cat.timer = 30 + Math.floor(Math.random() * 40);
+              if (Math.random() < 0.5) say(pick("idle"), 30);
             }
           }
         }
@@ -260,9 +293,9 @@
     if (!pan.current) {
       const pet = () => {
         if (cat.mode === "chomp" || cat.mode === "scared" || cat.mode === "eat") return;
-        if (cat.mode === "climb") { cat.hearts = 25; say("purr", 20); return; }
+        if (cat.mode === "climb") { cat.hearts = 25; say(pick("pet"), 24); return; }
         cat.mode = "happy"; cat.timer = 30; cat.hearts = 25; cat.target = null;
-        say("purr", 30);
+        say(pick("pet"), 30);
       };
       const release = () => {
         // A tap that never moved is petting
@@ -287,6 +320,7 @@
             if (Math.abs(g.dx) + Math.abs(g.dy) < 8) return;
             // Picked up: put the tip of the tail under the finger
             cat.mode = "held";
+            say(pick("held"), 24);
             cat.startX = cat.x + cat.startX - w * 0.5;
             cat.startY = cat.y + cat.startY - ht * 0.08;
             cat.target = null;
@@ -349,10 +383,22 @@
     const label = (key, text, style) => h(RN.Text, { key, numberOfLines: 1,
       style: { position: "absolute", left: -40, right: -40, textAlign: "center", fontWeight: "bold",
         textShadowColor: "#000", textShadowRadius: 3, color: "#fff", ...style } }, text);
-    // Smaller with every bite
-    const left = cat.food ? 1 - cat.food.bites * 0.22 : 1;
-    const foodSize = cat.food && (cat.food.kind === "shark" ? 66 : 32) * scaleOf()
-      * (cat.mode === "chomp" ? Math.max(0.2, cat.timer / 18) : left);
+    const shrink = cat.food && cat.mode === "chomp" ? Math.max(0.2, cat.timer / 18) : 1;
+    const foodW = cat.food && (cat.food.kind === "shark" ? 100 : 52) * scaleOf() * shrink;
+    // Letters appear a few at a time, like it is talking
+    const spoken = cat.say.slice(0, Math.max(1, (cat.sayLength - cat.sayTicks + 1) * 2));
+    const bubble = cat.say ? h(RN.View, { key: "say", style: { position: "absolute", left: -60, right: -60, bottom: H + 2, alignItems: "center" } },
+      h(RN.View, { style: { backgroundColor: "#fff", borderColor: "#2d1e28", borderWidth: 2, borderRadius: 12, paddingHorizontal: 9, paddingVertical: 3 } },
+        h(RN.Text, { numberOfLines: 1, style: { color: "#2d1e28", fontWeight: "bold", fontSize: 13 } }, spoken)),
+      h(RN.View, { style: { width: 8, height: 8, marginTop: -5, backgroundColor: "#fff", borderColor: "#2d1e28",
+        borderRightWidth: 2, borderBottomWidth: 2, transform: [{ rotate: "45deg" }] } })) : null;
+    // Three hearts that float up, sway and fade
+    const hearts = cat.hearts > 0 ? [0, 1, 2].map((n) => {
+      const age = 25 - cat.hearts - n * 4;
+      return age < 0 ? null : h(RN.Image, { key: "heart" + n, source: { uri: PICS.heart }, fadeDuration: 0,
+        style: { position: "absolute", width: 18 - n * 2, height: 16 - n * 2, opacity: Math.max(0, 1 - age / 22),
+          left: W * (0.2 + n * 0.28) + Math.sin(age / 2 + n) * 6, top: 4 - age * 2.5 } });
+    }) : null;
 
     return h(RN.View, {
       ref: props.preview ? undefined : watchFinger,
@@ -362,13 +408,14 @@
       onLayout: (e) => setArea(e.nativeEvent.layout),
     },
       area && cat.food && h(RN.View, { key: "food", pointerEvents: "none", style: { position: "absolute", left: cat.food.x, top: cat.food.y, transform: [{ rotate: (cat.food.spin % 360) + "deg" }] } },
-        h(RN.Text, { style: { fontSize: foodSize } }, FOODS[cat.food.kind][1])),
+        h(RN.Image, { source: { uri: PICS[cat.food.kind + Math.min(2, cat.food.bites)] }, fadeDuration: 0,
+          style: { width: foodW, height: foodW * 0.846 } })),
       area && cat.food && cat.crumbs > 0 && [-2, -1, 1, 2].map((n) => h(RN.View, {
         key: "crumb" + n, pointerEvents: "none",
         style: {
           position: "absolute", width: 5, height: 5, borderRadius: cat.food.kind === "water" ? 3 : 0,
           backgroundColor: cat.food.kind === "water" ? "#6ec6ff" : "#d9a066",
-          left: cat.food.x + 16 * scaleOf() + n * (7 - cat.crumbs) * 5,
+          left: cat.food.x + 26 * scaleOf() + n * (7 - cat.crumbs) * 5,
           top: cat.food.y + 16 - (6 - cat.crumbs) * (10 - Math.abs(n) * 3) + (6 - cat.crumbs) * (6 - cat.crumbs),
         },
       })),
@@ -380,8 +427,8 @@
         // pointerEvents "none" so touch positions are measured from the box, not the turned picture
         h(RN.View, { pointerEvents: "none", style: { width: W, height: H } },
           h(RN.Image, { source: { uri: ART[colorOf()][pose] }, fadeDuration: 0, style: { width: W, height: H, transform } }),
-          cat.say ? label("say", cat.say, { top: -18, fontSize: 14 }) : null,
-          cat.hearts > 0 ? label("hearts", "\u{2764}\u{FE0F}  \u{2764}\u{FE0F}", { top: -38 + cat.hearts, fontSize: 14 }) : null,
+          bubble,
+          hearts,
           cat.mode === "sleep" ? label("zzz", cat.tick % 32 < 16 ? "z" : "zZ", { top: 6 - (cat.tick % 16), fontSize: 14, color: "#aaa5c3" }) : null,
           store.name ? label("name", store.name, { bottom: -14, fontSize: 12 }) : null)));
   }
@@ -399,7 +446,7 @@
     const feed = h(RN.View, { style: { flexDirection: "row", justifyContent: "center" } },
       Object.keys(FOODS).map((kind) => h(RN.TouchableOpacity, {
         key: kind, onPress: () => { inbox.food = kind; }, style: { padding: 8 },
-      }, h(RN.Text, { style: { fontSize: 28 } }, FOODS[kind][1]))));
+      }, h(RN.Image, { source: { uri: PICS[kind + "0"] }, style: { width: 44, height: 37 } }))));
 
     return h(RN.ScrollView || RN.View, null,
       title("Name"),
