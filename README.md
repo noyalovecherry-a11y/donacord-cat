@@ -1,5 +1,13 @@
 # donacord-cat
 
+## Discord app mod (Vendetta plugin format)
+
+With the repo public, paste this into "Install a plugin":
+
+    https://raw.githubusercontent.com/noyalovecherry-a11y/donacord-cat/main/cat/
+
+## Terminal client (donacord)
+
 A cat that walks along the bottom of the chat in [donacord](https://github.com/sparklost/endcord).
 
 ## Install

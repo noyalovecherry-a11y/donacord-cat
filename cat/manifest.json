@@ -1,0 +1,7 @@
+{
+  "name": "Walking Cat",
+  "description": "A cat that walks on your screen. Drag it and drop it.",
+  "authors": [{ "name": "noyalovecherry-a11y" }],
+  "main": "index.js",
+  "hash": "e1e4e35fd00e348abc335a9839d754d8eda09f69a62f0836ea58f949f5d6eed4"
+}
