@@ -3,7 +3,6 @@
   const h = React.createElement;
   const SIZE = 64;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  let unpatch = null;
   let active = true;
 
   // A cat that walks along the bottom of its area and can be dragged.
@@ -81,29 +80,9 @@
   return {
     onLoad() {
       active = true;
-      // Put the cat on top of the chat box, where you type.
-      try {
-        const chatBar = vendetta.metro.findByName("ChatInputGuardWrapper", false);
-        if (!chatBar || !chatBar.default) {
-          vendetta.ui.toasts.showToast("Walking Cat: couldn't find the chat box");
-          return;
-        }
-        unpatch = vendetta.patcher.after("default", chatBar, (args, ret) =>
-          h(RN.View, null,
-            h(RN.View, {
-              pointerEvents: "box-none",
-              style: { position: "absolute", left: 0, right: 0, bottom: "100%", height: 300, zIndex: 9999 },
-            }, h(Cat, { gap: 0 })),
-            ret));
-      } catch (e) {
-        vendetta.logger.error("Could not add the cat to the chat", e);
-        vendetta.ui.toasts.showToast("Walking Cat: couldn't attach to the chat");
-      }
     },
     onUnload() {
       active = false;
-      if (unpatch) unpatch();
-      unpatch = null;
     },
     settings: Settings,
   };

@@ -1,7 +1,7 @@
 {
   "name": "Walking Cat",
-  "description": "A cat that walks on your screen. Drag it and drop it.",
+  "description": "A cat you can drag and drop, on the plugin settings page.",
   "authors": [{ "name": "noyalovecherry-a11y" }],
   "main": "index.js",
-  "hash": "f61a40818d5b955a270cf38d8b730e1390501e511e1a22f50fe841e410eb849c"
+  "hash": "b8a32fe1bd53cb6cb5a7c49087b0ccd215494896f1dd19ec82da052665095ffa"
 }
