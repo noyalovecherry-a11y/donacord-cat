@@ -1,11 +1,11 @@
 {
   "name": "Walking Cat",
-  "description": "A cute black cat that walks over your screen. Drag it and drop it.",
+  "description": "A cute cat that walks over your screen. Pet it, feed it, drag it.",
   "authors": [
     {
       "name": "noyalovecherry-a11y"
     }
   ],
   "main": "index.js",
-  "hash": "0d9f4597ca658fc03ab11d4e056d156e270106d9afa889237c901580b9260f9c"
+  "hash": "bc6fd917be9b31dac39071f429e8c72453d8d5f0707646186ea2c9dc57bd57e0"
 }
