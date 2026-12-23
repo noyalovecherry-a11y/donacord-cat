@@ -10,7 +10,7 @@
   };
   const store = vendetta.plugin.storage;
   const TOYS = { yarn: "Yarn ball", box: "Cardboard box", laser: "Laser dot", mouse: "Toy mouse",
-    butterfly: "Butterfly", zoomies: "Zoomies", stop: "Put toys away" };
+    butterfly: "Butterfly", zoomies: "Zoomies", sword: "Sword training", stop: "Put toys away" };
   const HATS = ["none", "crown", "bow", "santa", "wizard", "tophat"];
   // Where the top of the head is in each picture, in the 34x30 grid of the art
   const HEAD = { sleep: [24.5, 18], eat1: [22.5, 11], eat2: [22.5, 13], chomp: [19.5, 4] };
@@ -94,7 +94,10 @@
     hat_bow: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAABwCAYAAADxAvk6AAABP0lEQVR42u3dIQ7CMBSA4TeCR2OmMXCXWTTHmp5F7SJgMBgMmhOMG6xiabrC91lCSsqfNnkJLAIAAAAAAAAAAAAAAAAAAAAAAAAAAACAEprcCxzbwzT3+v31aHwN9e7/xhYjIASEgBAQCAgBUYttZJ4zXHf72fd3bZgTVbz/TiBcYQgIASEgEBACIv5mDrTU0jlFSmqOkZqjLJV7/dT+OYFwhSEgEBACQkAICGIlc6DIPOdIzZFu50vWz38a+mnNcxwnEAJCQAgIBISAEBBhDvQjcs95lq7/HEcnEK4wEBACQkAICASEgBAQAgIBISAEhIBAQAgIASEgBAQCQkAICAFB1PS7sO7zzrvA0Efh/weKmv9fyQmEgBAQAgIBISAExM9oSj/XvPRz4Us/L6z2/XcC4QpDQAgIAYGAEBDV+AKFCkADjyzengAAAABJRU5ErkJggg==",
     hat_santa: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAABwCAYAAADxAvk6AAABaUlEQVR42u3cMRLBUBSG0Z/RqzUUGgr2YqV2YBFR0NKorYAVyCsyEvHOaY1C5pv3Zu5cSQAAAACowaT2B7Bbbl5tn5/v14lMPpt6BAgIASEgBAQCQkCMxSyVz3mO80Xr9w/LvH759w09p3ICISAEhIAQEAgIARH7QBnHnGfsDs9HhpwTOYEQEAJCQAgIBISAEBACAgEhIASEgEBACIjYB4p9n/zJvpATCFcYAkJACAgEhICI9wPRi3Vzav28KXx/v9p2ek+2EwhXGAJCQAgIBISAiH2g2PdJD3Oeb9uvtk4gXGEICAGBgBAQAiL2gWLO4wTyCBAQAkJACAgEhIBILftApTlPiTlQBt0XKu37+F8YrjAEhIBAQAgIAZFq5kClOU9zu3iKP6zrnMcJhCsMASEgEBACQkAICASEgBAQAkJAICAEhIAQEAgIASEgBAQCQkDE+4HoVdf/fTmBcIUhIAQEAkJACIi/8QY18zhYtQ0cAQAAAABJRU5ErkJggg==",
     hat_wizard: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAABwCAYAAADxAvk6AAABaElEQVR42u3doQ3CUBSG0b+EOdCYGoZAIRgBjUYj0Gg0IyBQDIGpQbMIbNAnKmgf51gSEsiX2+TmBpowSLtYfvpe796vpubPP5MAAkJACAgBgYAQEFMx9xVk0J5n1V4K77Cvek9kAiEgBISAEBAICAERe6D8y57HBAIBISAEhIBAQAiI2ANR/b2QCYSAEBACQkAgIARE7IHi3scEAgEhIASEgEBACIgRaex5xu3Z7TPmeyETCAEhIASEgEBACIi4B6rE9XTofX13PJtAICAEhIAQEAgIARH3QHHvk7rvhUwgBISAEBACAgEhIOIeKPY8Sf33RCYQAkJACAgBgYAQEKnmHqi0p8nP/2+LDLgXKindE5lAeIQhIASEgEBACIjJaEp7nu367lv6Y7fHxgTCIwwBISAQEAJCQAgIBISAEBACQkAgIASEgBAQCAgBISAEBAJCQMTvAzEdfh8IjzAEhIBAQAgIAVGNL+dnOtj1JBrfAAAAAElFTkSuQmCC",
-    hat_tophat: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAABwCAYAAADxAvk6AAABOElEQVR42u3bIQ6DQBBA0aHpGnQ1GsNhetyeA4PGoGswK6iq7Fa0BFreOwDZZH52k0mIAAAAAOAIqr0fsGvaxZhe68dh0xmejAABISAEhIBAQAiIsAeKr+x55pRMqaDOObbcE7mBEBACQkAICASEgBAQAgIBISAEhIBAQAgIASEgEBACQkAICAGBgBAQAkJAICAEhIAQEAgIASEgBAQCQkAICAEhIBAQAkJACAgEhIAQEAKCovPeD3irL6ZUcL1PbiA8YQgIBISAEBACAgEhIASEgEBACAgBISB4qj79QNe0y5oHnFMypYI651W/349D5QbCE4aAEBAICAEhIOIQe6B3ex57mjj0nskNhCcMASEgBAQCQkAICAGBgBAQAkJAICAERPgvjJ/hvzA8YQgIAYGAEBAC4m88AMpQHkCioi0wAAAAAElFTkSuQmCC"
+    hat_tophat: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAABwCAYAAADxAvk6AAABOElEQVR42u3bIQ6DQBBA0aHpGnQ1GsNhetyeA4PGoGswK6iq7Fa0BFreOwDZZH52k0mIAAAAAOAIqr0fsGvaxZhe68dh0xmejAABISAEhIBAQAiIsAeKr+x55pRMqaDOObbcE7mBEBACQkAICASEgBAQAgIBISAEhIBAQAgIASEgEBACQkAICAGBgBAQAkJAICAEhIAQEAgIASEgBAQCQkAICAEhIBAQAkJACAgEhIAQEAKCovPeD3irL6ZUcL1PbiA8YQgIBISAEBACAgEhIASEgEBACAgBISB4qj79QNe0y5oHnFMypYI651W/349D5QbCE4aAEBAICAEhIOIQe6B3ex57mjj0nskNhCcMASEgBAQCQkAICAGBgBAQAkJAICAERPgvjJ/hvzA8YQgIAYGAEBAC4m88AMpQHkCioi0wAAAAAElFTkSuQmCC",
+    sword: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAACwCAYAAACYVekvAAABoklEQVR42u3dMW7CMBiA0d+oXVg4QCVmljIwIW7BQG/DhcrALapOHWBhRuIALF0Yyg1ioSiNHd63RpGSJ1uyEkNSFN77dPbXdPx4PqU+r28UAggQIEABBFhlKQpf531+fTee/7FaRp/rRCMQIECAAAUQYKW9lL7OMwJNYQEECBCgAEaRzwPbrvNmb5PG46fLtdX1df280Ag0hQECBCiAAAECFECAAAEKIECAAAUQIECAAggQIEABBAgQoAACBAhQAAECBCiAAAECFECAAAECFECAAAEKIECAAAUQIECAAggQIEABBAgQoAACBAhQAAECBCiAAAECFMD4x+/K5b4XUnu5+8t9b8QINIUBAgQogAArLeXWQYf9+KmB5utfI9AUBghQAAECBCiAAAECFECAAIdSio7fC28Wr73e4O7n1up874VNYYAABRAgwHjS/YG5dVDt+wdz92cEmsIAAQogQIAABRAgQIACCBAgQAEECBCgAAIEGAN/L9y27bbn/YHrmxFoCgMUQIAAASoe/51IdPz/fFH4/j8j0BQGCFAAAQIcaHce3Th1QW7pyQAAAABJRU5ErkJggg==",
+    dummy: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAADgCAYAAACjOeypAAAC+ElEQVR42u3dsU0jQQCF4bcIt0FCQgKBYyIacOSMlA4ogw4ogYgGiIgJIHHixG1YwnTgkRitZnf2+9LTHWD/N1o9ofEQzrq9ujlN+fv7OeyGJb8/FxJFwCBgEDACBgGDgKHkMnbeszvv++v9pL//zVNOS96JncAIGAQMAkbAIGAQMBQNdt77rn/+zdNnet6JncB4hAABg4ARMAgYBAzpfgde+s6bhe/ETmA8QoCAQcAIGAQMAobMfge288ZO7ATGIwQIGAQMAkbAIGCI+4Ez2s5Z2pnn/vedwCBgEDACBgGDgEHAxA7cudY7q53XCYyAQcAgYBAwAgYBQ+zA8fvAsRM7gREwCBgEDAJGwCBgiPuBifuBwSMECBgEjIBBwCBgyPx24NiJs+Sd1wmMRwgQMAgYBIyAQcAQO3BhB07l/bzpfOctsQODgEHACBgEDAIGAZPF78C1O2xG/pw30nRHrlXaoZ3AeIQAAYOAETAIGAQMqf6cuNLOu12vvIoda//+nu/PCYxHCBAwCBgBg4BBwCBgBAwCBgGDgBEwCBgETPw+MBV+n/fjnjAv115kJzACBgGDgEHACBgEDBlzBy5/Tljb+4EfM+2d9/r74+yf7+8eqr7+2Dvx29cx7gcGjxAgYAQMAgYBg4DJon8fuLwTZ9afQ5fKnTcj78Stjf3+O4HxCAECBgGDgBEwCBjiXojGSjvt3HdeJzAIGASMgEHAIGAQMLED9/4/vHDvQunehtqd1/3ATmAEDAIGAYOAETAIGGIHnvROjBMYBIyAQcAgYBAwAgYBg4ARMAgYBAwCRsAgYBAwCBgBg4BBwCBgBAwChn8a5v4D3F7dnFp+/e16Neq///Z1bPr6/hx2gxMYBAwCRsAgYBAwCJi4Hzj97pStd+a577ROYBAwAgYBg4BBwAgYBAwCRsAgYBAwCBgBg4BBwCBgBAwCBgGDgBEwCBgEjIBBwCBgEDACBgGDgCFdfk5cOv+cuqXf/+sERsAgYBAwCBgBg4Ch2h/REp34Az45tQAAAABJRU5ErkJggg==",
+    bandage: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAABACAYAAADS1n9/AAAA1ElEQVR42u3csQ2CQBSA4aexdwNqG2isHcLaRRzBRagZgppGGms2cAKtbLlS4H1fCwnh+HOEC7kIAAAAIItd6YS6On0M03qN02v2Ge8NUW4CEAACQAAIAAGQbh2g9J3fd/dF38Cxqv96/fc0Lnp8LteHGQABIAAEgAAQAALg57D1G2zOt9njz6E1AyAABIAAEAACQABYB9iI0nd+9nUCM4BXAAJAAAgAASAArANk4n8ABIAAEAACQAAIgLBPYNgnMOwTiFcAAkAACAABIAAAAAAA1uoL2FoaXp5tSEYAAAAASUVORK5CYII="
   };
   // What the cat says
   const LINES = {
@@ -105,6 +108,8 @@
     scared: ["A SHARK?!", "NOPE NOPE", "HELP!!"],
     gulp: ["*burp*", "tasted fishy", "who's scary now?"],
     follow: ["wait up!", "what's that?", "coming!"],
+    ouch: ["ouch!!", "my paws...", "@_@", "not cool"],
+    sword: ["hyah!", "take that!", "en garde!", "ninja cat"],
     held: ["not the tail!", "put me down!", "waaa", "hey!!"],
     idle: ["meow", "hi :3", "feed me?", "i'm bored", "mrrp", "nice chat", "*stretch*"],
     sleepy: ["*yawn*", "so sleepy"],
@@ -154,7 +159,7 @@
     const [, redraw] = React.useState(0);
     const cat = React.useRef({
       x: 20, y: 0, vy: 0, dir: 1, mode: "walk", timer: 0, tick: 0, climb: -1,
-      toy: null, box: null, boxWait: 0, startX: 0, startY: 0, squash: 0, crumbs: 0, touchedAt: 0, food: null, hearts: 0, say: "", sayTicks: 0, sayLength: 0, target: null, lastMessage: 0,
+      toy: null, box: null, swing: 0, fallFrom: 0, bandage: 0, boxWait: 0, startX: 0, startY: 0, squash: 0, crumbs: 0, touchedAt: 0, food: null, hearts: 0, say: "", sayTicks: 0, sayLength: 0, target: null, lastMessage: 0,
     }).current;
     const size = React.useRef(null);
     size.current = area;
@@ -179,6 +184,8 @@
         if (cat.sayTicks > 0 && --cat.sayTicks === 0) cat.say = "";
         if (cat.hearts > 0) cat.hearts--;
         if (cat.squash > 0) cat.squash--;
+        if (cat.swing > 0) cat.swing--;
+        if (cat.bandage > 0) cat.bandage--;
         if (cat.crumbs > 0) cat.crumbs--;
 
         if (listens && inbox.food && !cat.food && cat.mode !== "held") {
@@ -262,10 +269,22 @@
           }
         }
 
+        if (toy && toy.kind === "sword") {
+          toy.y = floor + ht - 60 * scaleOf();
+          if (toy.hit > 0) toy.hit--;
+        }
+        // Remember the highest point of a fall
+        if (cat.mode === "fall") cat.fallFrom = Math.min(cat.fallFrom || cat.y, cat.y);
+        else cat.fallFrom = 0;
+
         if (cat.mode === "fall") {
           cat.vy += 4;
           cat.y += cat.vy;
-          if (cat.y >= floor) { cat.y = floor; cat.vy = 0; cat.mode = "walk"; cat.squash = 6; }
+          if (cat.y >= floor) { cat.y = floor; cat.vy = 0; cat.mode = "walk"; cat.squash = 6;
+            if (store.fallDamage !== "off" && floor - cat.fallFrom > 280) {
+              cat.mode = "hurt"; cat.timer = 45; cat.bandage = 250; say(pick("ouch"), 35);
+            }
+          }
         } else if (cat.mode === "climb") {
           // Up and down the left edge, where the server list is
           cat.x = 0;
@@ -313,6 +332,9 @@
               if (Math.abs(gx - cat.x) < 2 && Math.abs(gy - cat.y) < 2) { cat.mode = "boxed"; cat.timer = 200; say("comfy", 25); }
             }
           }
+        } else if (cat.mode === "hurt") {
+          cat.y = floor;
+          if (--cat.timer <= 0) cat.mode = "walk";
         } else if (cat.mode === "yawn") {
           cat.y = floor;
           if (--cat.timer <= 0) { cat.mode = "sleep"; cat.timer = 120 + Math.floor(Math.random() * 150); }
@@ -322,6 +344,17 @@
         } else if (cat.mode === "walk") {
           if (cat.y < floor - 1) { cat.mode = "fall"; cat.vy = 0; }
           else if (!food && cat.box && cat.boxWait === 0 && Math.random() < 0.03) { cat.mode = "tobox"; }
+          else if (!food && toy && toy.kind === "sword") {
+            // Walk up to the training dummy and slash it
+            const side = toy.x + 25 * scaleOf() >= cat.x + w / 2 ? 1 : -1;
+            const away = clamp(toy.x + 25 * scaleOf() - w / 2 - side * w * 0.75, 0, maxX) - cat.x;
+            cat.y = floor;
+            if (Math.abs(away) > speed * 2) { cat.dir = away > 0 ? 1 : -1; cat.x += cat.dir * speed * 1.7; }
+            else {
+              cat.dir = side;
+              if (cat.tick % 14 === 0) { cat.swing = 7; toy.hit = 6; say(pick("sword"), 12); }
+            }
+          }
           else if (!food && toy) {
             // Chase the toy, and hop when it is within reach
             const zoom = toy.kind === "zoomies";
@@ -476,6 +509,9 @@
     } else if (cat.mode === "scared") {
       pose = "sit";
       transform = [{ translateX: cat.tick % 2 ? 4 : -4 }, { scaleX: cat.dir }];
+    } else if (cat.mode === "hurt") {
+      pose = "sleep";
+      transform = [{ translateX: cat.timer > 35 ? (cat.tick % 2 ? 4 : -4) : 0 }, { scaleX: cat.dir }];
     } else if (cat.mode === "boxed") {
       pose = cat.tick % 40 < 2 ? "blink" : cat.tick % 80 < 40 ? "sit" : "happy";
     } else if (cat.mode === "sit") {
@@ -537,10 +573,21 @@
         h(RN.View, { pointerEvents: "none", style: { width: W, height: H } },
           h(RN.View, { style: { width: W, height: H, transform } },
             h(RN.Image, { source: { uri: ART[colorOf()][pose] }, fadeDuration: 0, style: { width: W, height: H } }),
+            // The sword shows while training, or always if chosen in settings
+            (store.sword === "on" || (cat.toy && cat.toy.kind === "sword")) && ["walk1", "walk2", "walk3", "walk4", "sit", "sit2", "blink"].includes(pose)
+              ? h(RN.Image, { source: { uri: PICS.sword }, fadeDuration: 0,
+                style: { position: "absolute", width: W * 0.24, height: H * 0.62, left: W * 0.78, top: H * 0.24,
+                  transform: [{ rotate: (cat.swing > 0 ? (7 - cat.swing) * 22 : 25) + "deg" }] } }) : null,
+            cat.bandage > 0 && pose !== "held" ? h(RN.Image, { source: { uri: PICS.bandage }, fadeDuration: 0,
+              style: { position: "absolute", width: W * 0.3, height: H * 0.17,
+                left: W * ((HEAD[pose] || [22.5, 5])[0] - 9) / 34, top: H * ((HEAD[pose] || [22.5, 5])[1] + 1) / 30,
+                transform: [{ rotate: "-20deg" }] } }) : null,
             // The hat turns and squishes together with the cat
             store.hat && store.hat !== "none" && pose !== "held" ? h(RN.Image, { source: { uri: PICS["hat_" + store.hat] }, fadeDuration: 0,
               style: { position: "absolute", width: W * 18 / 34, height: H * 14 / 30,
                 left: W * ((HEAD[pose] || [22.5, 5])[0] - 9) / 34, top: H * ((HEAD[pose] || [22.5, 5])[1] - 11) / 30 } }) : null),
+          cat.mode === "hurt" ? [0, 1, 2].map((n) => label("star" + n, "\u{2605}", { fontSize: 15, color: "#ffd640",
+            top: 8 + Math.sin(cat.tick / 2 + n * 2.1) * 7, left: Math.cos(cat.tick / 2 + n * 2.1) * W * 0.35 })) : null,
           bubble,
           hearts,
           cat.mode === "sleep" ? label("zzz", cat.tick % 32 < 16 ? "z" : "zZ", { top: 6 - (cat.tick % 16), fontSize: 14, color: "#aaa5c3" }) : null,
@@ -549,7 +596,11 @@
       area && cat.box && h(RN.View, { key: "box", ...drag.current.box.panHandlers,
         style: { position: "absolute", left: cat.box.x, top: cat.box.y, width: 100 * scaleOf(), height: 69 * scaleOf() } },
         h(RN.View, { pointerEvents: "none" }, h(RN.Image, { source: { uri: PICS.toy_box }, fadeDuration: 0, style: { width: 100 * scaleOf(), height: 69 * scaleOf() } }))),
-      area && cat.toy && cat.toy.kind !== "zoomies" && h(RN.View, { key: "toy",
+      area && cat.toy && cat.toy.kind === "sword" && h(RN.View, { key: "dummy", pointerEvents: "none",
+        style: { position: "absolute", left: cat.toy.x, top: cat.toy.y,
+          transform: [{ rotate: (cat.toy.hit > 0 ? Math.sin(cat.toy.hit * 2) * 18 : 0) + "deg" }] } },
+        h(RN.Image, { source: { uri: PICS.dummy }, fadeDuration: 0, style: { width: 50 * scaleOf(), height: 64 * scaleOf() } })),
+      area && cat.toy && cat.toy.kind !== "zoomies" && cat.toy.kind !== "sword" && h(RN.View, { key: "toy",
         ...(cat.toy.kind === "yarn" ? drag.current.toy.panHandlers : {}), pointerEvents: cat.toy.kind === "yarn" ? "auto" : "none",
         style: { position: "absolute", left: cat.toy.x, top: cat.toy.y } },
         h(RN.View, { pointerEvents: "none" }, h(RN.Image, { fadeDuration: 0,
@@ -593,6 +644,8 @@
         Object.keys(TOYS).map((kind) => h(RN.TouchableOpacity, { key: kind, onPress: () => { inbox.play = kind; },
           style: { padding: 8, margin: 3, borderRadius: 10, backgroundColor: "#3a3b41" } },
           h(RN.Text, { style: { color: "#fff" } }, TOYS[kind])))),
+      title("Carry a sword"), choose("sword", ["on", "off"], "off"),
+      title("Fall damage"), choose("fallDamage", ["on", "off"], "on"),
       title("Walking speed"), choose("speed", ["slow", "medium", "fast"], "medium"),
       title("Size"), choose("size", ["small", "medium", "big"], "medium"),
       title("Feed (or type /food in a chat)"), feed,
